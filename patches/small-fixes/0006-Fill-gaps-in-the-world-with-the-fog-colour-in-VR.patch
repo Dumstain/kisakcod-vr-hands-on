@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dumstain <110738801+Dumstain@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 07:44:03 -0600
+Subject: [PATCH 6/8] Fill gaps in the world with the fog colour in VR
+
+The launcher starts the game with developer enabled. R_GetClearColor() then
+alternates between r_clearColor and r_clearColor2 twice a second, which shows
+as flashing cyan and green wherever nothing is drawn. In VR those places are
+easy to find: the edges of a wider view, and geometry culled for one camera.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/gfx_d3d/r_utils.cpp | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/src/gfx_d3d/r_utils.cpp b/src/gfx_d3d/r_utils.cpp
+index b9cb73b..74e61f4 100644
+--- a/src/gfx_d3d/r_utils.cpp
++++ b/src/gfx_d3d/r_utils.cpp
+@@ -117,2 +117,19 @@ char __cdecl R_GetClearColor(float *unpackedRgba)
+ {
++#if defined(KISAK_SP) && defined(KISAK_OPENXR_ENABLED)
++    // The launcher runs the game in developer mode, where every gap in the
++    // world blinks between the two debug colours. The fog is what should be
++    // seen through a gap.
++    if (rg.fogSettings[2].density != 0.0f)
++    {
++        Byte4UnpackBgra((const uint8_t *)&rg.fogSettings[2].color, unpackedRgba);
++    }
++    else
++    {
++        unpackedRgba[0] = 0.0f;
++        unpackedRgba[1] = 0.0f;
++        unpackedRgba[2] = 0.0f;
++    }
++    unpackedRgba[3] = 1.0f;
++    return 1;
++#endif
+     if (r_clear->current.integer && (r_clear->current.integer != 1 || developer->current.integer))

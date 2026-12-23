@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dumstain <110738801+Dumstain@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 07:44:03 -0600
+Subject: [PATCH 3/8] Keep R_ToggleSmpFrame inside primDrawSurfsBuf
+
+primDrawSurfPos keeps counting after the list is full, and the debug fill used
+it as a size. Two eyes and a scope reach the limit in heavy scenes; the fill
+then wrote over whatever follows the buffer.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/gfx_d3d/r_rendercmds.cpp | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/gfx_d3d/r_rendercmds.cpp b/src/gfx_d3d/r_rendercmds.cpp
+index b18d26a..2c66a86 100644
+--- a/src/gfx_d3d/r_rendercmds.cpp
++++ b/src/gfx_d3d/r_rendercmds.cpp
+@@ -547,3 +547,9 @@ DebugGlobals *R_ToggleSmpFrame()
+     Com_Memset(&frontEndDataOut->codeMeshes[0].triCount, 176, 0x8000);
+-    Com_Memset(frontEndDataOut->primDrawSurfsBuf, 176, 4 * frontEndDataOut->primDrawSurfPos);
++    // The position keeps growing after the list is full.
++    Com_Memset(
++        frontEndDataOut->primDrawSurfsBuf,
++        176,
++        4 * (frontEndDataOut->primDrawSurfPos < ARRAY_COUNT(frontEndDataOut->primDrawSurfsBuf)
++                 ? frontEndDataOut->primDrawSurfPos
++                 : ARRAY_COUNT(frontEndDataOut->primDrawSurfsBuf)));
+     Com_Memset(&frontEndDataOut->fogSettings, 176, 20);

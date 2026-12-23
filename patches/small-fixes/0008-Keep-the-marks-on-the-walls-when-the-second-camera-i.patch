@@ -1,0 +1,99 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dumstain <110738801+Dumstain@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 07:44:04 -0600
+Subject: [PATCH 8/8] Keep the marks on the walls when the second camera is
+ built
+
+The marks on the world are generated once per frame, with the first camera; the
+ones on props and characters again for each camera. Resetting the whole mark
+mesh before the second camera threw away the vertices of the first group while
+its draw surfaces stayed in the list, so bullet holes and stains flickered or
+showed somebody else's triangles.
+
+The first group is now remembered, and every later camera starts from it.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/gfx_d3d/r_scene.cpp | 67 +++++++++++++++++++++++++++++++++--------
+ 1 file changed, 54 insertions(+), 13 deletions(-)
+
+diff --git a/src/gfx_d3d/r_scene.cpp b/src/gfx_d3d/r_scene.cpp
+index 29191bd..0b9b319 100644
+--- a/src/gfx_d3d/r_scene.cpp
++++ b/src/gfx_d3d/r_scene.cpp
+@@ -54,2 +54,43 @@ GfxScene scene;
+ 
++#if defined(XR_USE_GRAPHICS_API_D3D11)
++// Bullet holes and stains on the walls are prepared once per frame, while the
++// first camera is built; the ones on props and people, again for each camera.
++// Every later camera goes back to the first group. Starting from an empty mesh
++// instead would throw away the vertices of the walls' marks and leave their
++// entries pointing at whatever is written there next.
++struct VrWorldMarks
++{
++    long meshes;
++    uint32_t vertexBytes;
++    uint32_t indices;
++    long listed[3];         // lit, lit auto, lit decal
++    GfxDrawSurf lit[1536];  // this list gets sorted, so it is kept whole
++};
++static VrWorldMarks s_vrWorldMarks;
++
++static void R_KeepVrWorldMarks()
++{
++    VrWorldMarks &marks = s_vrWorldMarks;
++    marks.meshes = frontEndDataOut->markMeshCount;
++    marks.vertexBytes = frontEndDataOut->markMesh.vb.used;
++    marks.indices = frontEndDataOut->markMesh.indexCount;
++    for (int list = 0; list < 3; ++list)
++        marks.listed[list] = scene.drawSurfCount[DRAW_SURF_FX_CAMERA_LIT + list];
++    if (marks.listed[0] > static_cast<long>(ARRAY_COUNT(marks.lit)))
++        marks.listed[0] = static_cast<long>(ARRAY_COUNT(marks.lit));
++    memcpy(marks.lit, scene.drawSurfs[DRAW_SURF_FX_CAMERA_LIT], marks.listed[0] * sizeof(GfxDrawSurf));
++}
++
++static void R_ReturnToVrWorldMarks()
++{
++    const VrWorldMarks &marks = s_vrWorldMarks;
++    frontEndDataOut->markMeshCount = marks.meshes;
++    frontEndDataOut->markMesh.vb.used = marks.vertexBytes;
++    frontEndDataOut->markMesh.indexCount = marks.indices;
++    for (int list = 0; list < 3; ++list)
++        scene.drawSurfCount[DRAW_SURF_FX_CAMERA_LIT + list] = marks.listed[list];
++    memcpy(scene.drawSurfs[DRAW_SURF_FX_CAMERA_LIT], marks.lit, marks.listed[0] * sizeof(GfxDrawSurf));
++}
++#endif
++
+ // Same-frame VR builds more than one camera view from the same scene.  If a
+@@ -1962,15 +2003,2 @@ void __cdecl R_GenerateSortedDrawSurfs(
+ #if defined(XR_USE_GRAPHICS_API_D3D11)
+-    // Same-frame VR regenerates decals for each scope/eye camera, while the
+-    // retail mark mesh only has capacity for one camera. RB_Draw3D replaces
+-    // every earlier view's draw-list references with the final view, so the
+-    // earlier mark vertices are no longer addressable. Reclaim that workspace
+-    // before generating the next camera instead of exhausting the retail
+-    // vertex/index limits on the second or third view.
+-    if (VR_D3D9IsSameFrameStereoEnabled() &&
+-        viewInfoIndex > 0)
+-    {
+-        frontEndDataOut->markMeshCount = 0;
+-        R_ResetMesh(&frontEndDataOut->markMesh);
+-    }
+-
+     if (VR_D3D9IsSameFrameStereoEnabled() &&
+@@ -2309,2 +2337,15 @@ void __cdecl R_GenerateSortedDrawSurfs(
+     R_WaitWorkerCmdsOfType(WRKCMD_GENERATE_MARK_VERTS);
++#if defined(XR_USE_GRAPHICS_API_D3D11)
++    // Same-frame VR regenerates decals for each scope/eye camera, while the
++    // retail mark mesh only has capacity for one camera. RB_Draw3D replaces
++    // every earlier view's draw-list references with the final view, so the
++    // room the earlier cameras took for props and people is free again.
++    if (VR_D3D9IsSameFrameStereoEnabled())
++    {
++        if (viewInfoIndex == 0)
++            R_KeepVrWorldMarks();
++        else
++            R_ReturnToVrWorldMarks();
++    }
++#endif
+     if (!dx.deviceLost && fx_marks->current.enabled)

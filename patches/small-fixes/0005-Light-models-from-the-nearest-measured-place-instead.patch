@@ -1,0 +1,132 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dumstain <110738801+Dumstain@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 07:44:03 -0600
+Subject: [PATCH 5/8] Light models from the nearest measured place instead of
+ rainbow colours
+
+Outside the light grid of a map the engine paints a designers' warning pattern
+(GFX_MODELLIGHT_SHOW_MISSING). Characters, helicopters and props that pass
+through such a place turn pink, yellow and green for a moment.
+
+They now take the light of the nearest measured place, searched upwards first
+and then around, and the light of the sky when there is none.
+
+For the reports of coloured textures on single models and of yellow and pink
+characters.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/gfx_d3d/rb_light.cpp | 98 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+
+diff --git a/src/gfx_d3d/rb_light.cpp b/src/gfx_d3d/rb_light.cpp
+index 3a64c5f..ad0332a 100644
+--- a/src/gfx_d3d/rb_light.cpp
++++ b/src/gfx_d3d/rb_light.cpp
+@@ -18,2 +18,6 @@
+ #include <cgame/cg_ents.h>
++
++#include <algorithm>
++#include <array>
++#include <cmath>
+ #endif
+@@ -868,2 +872,79 @@ bool __cdecl R_IsValidLightGridSample(
+ 
++#ifdef KISAK_SP
++// Where a map measured no light, the engine paints rainbow colours so that its
++// designers notice. Characters, helicopters and objects that pass through such
++// a place showed them to the player. They take the light of the nearest
++// measured place instead: below the ground of the map that is above them, and
++// inside a wall it is beside them.
++static bool R_FindNearestLitPlace(
++    const GfxLightGrid *const lightGrid,
++    const float *const samplePos,
++    float *const place)
++{
++    struct Step
++    {
++        float offset[3];
++        float distance;
++    };
++    struct Steps
++    {
++        int count = 0;
++        std::array<Step, 256> all = {};
++    };
++    static const Steps steps = []()
++    {
++        Steps made;
++        const auto add = [&made](const float x, const float y, const float z)
++        {
++            // Climbing out is more likely to stay in the open than going
++            // through the floor.
++            const float climb = z < 0.0f ? -1.5f * z : z;
++            made.all[made.count++] = {
++                {x, y, z}, std::sqrt(x * x + y * y + climb * climb)};
++        };
++        for (const float up : {
++                 64.0f, 128.0f, 192.0f, 256.0f, 384.0f, 512.0f, 768.0f,
++                 1024.0f, 1536.0f, 2048.0f, 3072.0f, 4096.0f, -64.0f, -128.0f})
++        {
++            add(0.0f, 0.0f, up);
++        }
++        for (const float away : {32.0f, 64.0f, 96.0f, 128.0f, 192.0f, 256.0f})
++        {
++            for (const float up : {0.0f, 64.0f, 128.0f, -64.0f})
++            {
++                for (int turn = 0; turn < 8; ++turn)
++                {
++                    const float angle = 0.78539816f * static_cast<float>(turn);
++                    add(away * std::cos(angle), away * std::sin(angle), up);
++                }
++            }
++        }
++        std::stable_sort(
++            made.all.begin(),
++            made.all.begin() + made.count,
++            [](const Step& one, const Step& other)
++            {
++                return one.distance < other.distance;
++            });
++        return made;
++    }();
++
++    for (int index = 0; index < steps.count; ++index)
++    {
++        float cornerWeight[8];
++        const GfxLightGridEntry *cornerEntry[8];
++        uint32_t defaultGridEntry;
++        Vec3Add(samplePos, steps.all[index].offset, place);
++        R_LightGridLookup(
++            lightGrid, place, cornerWeight, cornerEntry, &defaultGridEntry);
++        for (const GfxLightGridEntry *const entry : cornerEntry)
++        {
++            if (entry)
++                return true;
++        }
++    }
++    return false;
++}
++#endif
++
+ uint32_t __cdecl R_GetLightingAtPoint(
+@@ -974,2 +1055,19 @@ uint32_t __cdecl R_GetLightingAtPoint(
+     {
++#ifdef KISAK_SP
++        if (extrapolateBehavior == GFX_MODELLIGHT_SHOW_MISSING && !defaultGridEntry)
++        {
++            float place[3];
++            if (R_FindNearestLitPlace(lightGrid, samplePos, place))
++            {
++                return R_GetLightingAtPoint(
++                    lightGrid,
++                    place,
++                    nonSunPrimaryLightIndex,
++                    dest,
++                    GFX_MODELLIGHT_EXTRAPOLATE);
++            }
++            extrapolateBehavior = GFX_MODELLIGHT_EXTRAPOLATE;
++            defaultGridEntry = 1;
++        }
++#endif
+         primaryLightIndex = R_ExtrapolateLightingAtPoint(lightGrid, dest, extrapolateBehavior, defaultGridEntry);

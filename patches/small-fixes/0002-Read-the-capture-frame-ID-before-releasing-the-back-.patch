@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dumstain <110738801+Dumstain@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 07:44:03 -0600
+Subject: [PATCH 2/8] Read the capture frame ID before releasing the back end
+ data
+
+RB_RenderCommandFrame() passed data->frameCount to RB_EndFrame() after
+Sys_RenderCompleted(). From that point the front end may already be filling the
+same GfxBackEndData for a newer frame, so the captured pixels were sometimes
+labelled with the next frame's number and sent to the compositor with the next
+frame's head pose. The world jumps for one frame: it looks like a stutter of
+the camera even at a steady frame rate.
+
+Measured on the same machine, 72 Hz: 22.8 pictures per minute with somebody
+else's pose in beta.19 (34 minutes), 0.1 in a larger build with this change
+(46 minutes).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/gfx_d3d/rb_backend.cpp | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/src/gfx_d3d/rb_backend.cpp b/src/gfx_d3d/rb_backend.cpp
+index c59a3b3..323ac3d 100644
+--- a/src/gfx_d3d/rb_backend.cpp
++++ b/src/gfx_d3d/rb_backend.cpp
+@@ -3516,2 +3516,3 @@ void __cdecl RB_RenderCommandFrame(const GfxBackEndData *data)
+     uint32_t drawType; // [esp+28h] [ebp-8h]
++    uint32_t renderFrameId;
+     bool allowRendering; // [esp+2Fh] [ebp-1h]
+@@ -3520,2 +3521,3 @@ void __cdecl RB_RenderCommandFrame(const GfxBackEndData *data)
+     LOBYTE(drawType) = 0;
++    renderFrameId = 0u;
+     if (R_CheckLostDevice())
+@@ -3532,2 +3534,8 @@ void __cdecl RB_RenderCommandFrame(const GfxBackEndData *data)
+         drawType = backEndData->drawType;
++        // The front end may reuse this GfxBackEndData as soon as
++        // Sys_RenderCompleted() runs: R_ToggleSmpFrame() then stores a newer
++        // frame's number in its frameCount. Take the capture's frame ID now,
++        // exactly as drawType is taken, so the VR capture keeps the ID of the
++        // frame whose pixels it holds.
++        renderFrameId = backEndData->frameCount;
+         backEndData = 0;
+@@ -3544,3 +3552,3 @@ void __cdecl RB_RenderCommandFrame(const GfxBackEndData *data)
+             drawType,
+-            data->frameCount);
++            renderFrameId);
+     }

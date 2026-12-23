@@ -1,0 +1,12 @@
+# Made by tools/Make-Delta.ps1 and tools/Make-Release.ps1. They go in the release, not in the source.
+installer/hands-on.delta
+installer/hands-on.json
+HANDS-ON-*.zip
+
+# Never in this repository: anything that belongs to the game.
+*.exe
+*.dll
+*.pdb
+*.ff
+*.iwd
+*.bik
