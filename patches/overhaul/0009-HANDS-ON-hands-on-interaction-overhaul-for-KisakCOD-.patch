@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dumstain <110738801+Dumstain@users.noreply.github.com>
-Date: Wed, 23 Dec 2026 11:35:32 -0600
+Date: Wed, 23 Dec 2026 12:04:16 -0600
 Subject: [PATCH] HANDS-ON: hands-on interaction overhaul for KisakCOD VR
  beta.19
 
@@ -23,7 +23,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  src/cgame/cg_draw.h               |    78 +
  src/cgame/cg_ents.cpp             |    14 +
  src/cgame/cg_event.cpp            |    27 +-
- src/cgame/cg_hudelem.cpp          |   103 +
+ src/cgame/cg_hudelem.cpp          |   202 +
  src/cgame/cg_main.cpp             |     8 +-
  src/cgame/cg_newdraw.cpp          |    32 +-
  src/cgame/cg_playerstate.cpp      |     8 +
@@ -31,7 +31,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  src/cgame/cg_rumble.h             |    35 +
  src/cgame/cg_view.cpp             |    37 +-
  src/cgame/cg_vr_hands.h           |  1090 +++
- src/cgame/cg_vr_panels.h          |  1881 ++++
+ src/cgame/cg_vr_panels.h          |  1898 ++++
  src/cgame/cg_weapons.cpp          |  3676 ++++++-
  src/client/cl_cgame.cpp           |     3 +-
  src/client/cl_console.cpp         |    77 +
@@ -84,7 +84,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  src/vr/vr_sharp_picture.h         |   116 +
  src/win32/win_input.cpp           |     4 +
  tests/improvements_tests.cpp      |  2712 ++++++
- 70 files changed, 47791 insertions(+), 236 deletions(-)
+ 70 files changed, 47907 insertions(+), 236 deletions(-)
  create mode 100644 src/cgame/cg_rumble.cpp
  create mode 100644 src/cgame/cg_rumble.h
  create mode 100644 src/cgame/cg_vr_hands.h
@@ -647,7 +647,7 @@ index c80a184..27a3cda 100644
 +                CG_StopAllRumbles(localClientNum);
                  return;
 diff --git a/src/cgame/cg_hudelem.cpp b/src/cgame/cg_hudelem.cpp
-index 3ee683e..04dd225 100644
+index 3ee683e..c0b1383 100644
 --- a/src/cgame/cg_hudelem.cpp
 +++ b/src/cgame/cg_hudelem.cpp
 @@ -17,2 +17,6 @@
@@ -665,7 +665,7 @@ index 3ee683e..04dd225 100644
 +        translatedString = gesture;
 +#endif
      stringLen = strlen(translatedString);
-@@ -413,2 +422,23 @@ void __cdecl ParseDirective(char *directive, char *resultName, char *resultArg0)
+@@ -413,2 +422,77 @@ void __cdecl ParseDirective(char *directive, char *resultName, char *resultArg0)
  
 +#ifdef KISAK_SP
 +// Mission titles were laid out for a flat screen; in the headset their longest
@@ -686,10 +686,64 @@ index 3ee683e..04dd225 100644
 +    return elem->type == HE_TYPE_TEXT && ((elem->alignOrg >> 2) & 3) == 0 &&
 +        VR_GetFloatingHud(&convergence, offset);
 +}
++
++// The advice of a mission ("press ... to give the coordinates of the strike")
++// is one long line across the middle of a flat screen; in the headset both of
++// its ends are out of sight. A little too long, it shrinks. Much too long, it
++// takes two lines, parted at the space that leaves them most alike.
++constexpr float kVrAdviceRoom = 0.66f;
++constexpr float kVrAdviceLeading = 1.15f;
++constexpr char kVrAdviceBreak = '\v';
++
++static void CG_FitAdvice(const ScreenPlacement *scrPlace,
++    const hudelem_s *elem, const int fontEnum, cg_hudelem_t *cghe)
++{
++    float convergence = 0.0f;
++    float offset[2] = {};
++    if (elem->type != HE_TYPE_TEXT || ((elem->alignOrg >> 2) & 3) != 1 ||
++        elem->fxBirthTime != 0 || cghe->hudElemLabel[0] != '\0' ||
++        cghe->hudElemText[0] == '\0' ||
++        !VR_GetFloatingHud(&convergence, offset))
++    {
++        return;
++    }
++    const float room = kVrAdviceRoom * scrPlace->realViewportSize[0];
++    float longest = (float)HudElemStringWidth(cghe->hudElemText, cghe);
++    if (longest * 0.8f > room && strchr(cghe->hudElemText, '\n') == nullptr)
++    {
++        char *part = nullptr;
++        for (char *at = cghe->hudElemText; *at != '\0'; ++at)
++        {
++            if (*at != ' ')
++                continue;
++            *at = '\0';
++            const float first =
++                (float)HudElemStringWidth(cghe->hudElemText, cghe);
++            const float second = (float)HudElemStringWidth(at + 1, cghe);
++            *at = ' ';
++            const float wider = first > second ? first : second;
++            if (wider < longest)
++            {
++                longest = wider;
++                part = at;
++            }
++        }
++        if (part != nullptr)
++            *part = kVrAdviceBreak;
++    }
++    if (longest > room)
++    {
++        const float fit = room / longest;
++        cghe->fontScale *= fit > 0.55f ? fit : 0.55f;
++        cghe->font = UI_GetFontHandle(scrPlace, fontEnum, cghe->fontScale);
++        cghe->fontHeight =
++            (float)UI_TextHeight(cghe->font, cghe->fontScale);
++    }
++}
 +#endif
 +
  void __cdecl CG_Draw2dHudElems(int32_t localClientNum, int32_t foreground)
-@@ -417,2 +447,15 @@ void __cdecl CG_Draw2dHudElems(int32_t localClientNum, int32_t foreground)
+@@ -417,2 +501,15 @@ void __cdecl CG_Draw2dHudElems(int32_t localClientNum, int32_t foreground)
  
 +#ifdef KISAK_SP
 +    // Once for each picture, in whichever pass comes first: a mission title is
@@ -705,7 +759,7 @@ index 3ee683e..04dd225 100644
 +#endif
 +
      bool v2; // [esp+7h] [ebp-100Dh]
-@@ -442,2 +485,13 @@ void __cdecl CG_Draw2dHudElems(int32_t localClientNum, int32_t foreground)
+@@ -442,2 +539,13 @@ void __cdecl CG_Draw2dHudElems(int32_t localClientNum, int32_t foreground)
  
 +#ifdef KISAK_SP
 +// The mission scripts used to paint the name of the ambient sound in a corner.
@@ -719,7 +773,7 @@ index 3ee683e..04dd225 100644
 +#endif
 +
  void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
-@@ -449,5 +503,12 @@ void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
+@@ -449,5 +557,12 @@ void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
  
 +#ifdef KISAK_SP
 +    if (VR_HideDebugText() && CG_IsAmbienceLabel(elem))
@@ -732,7 +786,7 @@ index 3ee683e..04dd225 100644
          DrawOffscreenViewableWaypoint(localClientNum, elem);
 +        CG_ResumeFloatingHud();
      }
-@@ -455,2 +516,7 @@ void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
+@@ -455,2 +570,7 @@ void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
      {
 +        // Large pictures are fades and sights that belong to the scene.
 +        const bool belongsToScene =
@@ -740,12 +794,12 @@ index 3ee683e..04dd225 100644
 +        if (belongsToScene)
 +            CG_PauseFloatingHud();
          cgameGlob = CG_GetLocalClientGlobals(localClientNum);
-@@ -522,2 +588,4 @@ void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
+@@ -522,2 +642,4 @@ void __cdecl DrawSingleHudElem2d(int32_t localClientNum, const hudelem_s *elem)
          }
 +        if (belongsToScene)
 +            CG_ResumeFloatingHud();
      }
-@@ -570,2 +638,9 @@ void __cdecl GetHudElemInfo(int32_t localClientNum, const hudelem_s *elem, cg_hu
+@@ -570,2 +692,9 @@ void __cdecl GetHudElemInfo(int32_t localClientNum, const hudelem_s *elem, cg_hu
      cghe->fontScale = scrPlace->scaleVirtualToReal[1] * v8;
 +#ifdef KISAK_SP
 +    const bool vrFitted = CG_IsFittedText(elem);
@@ -755,7 +809,24 @@ index 3ee683e..04dd225 100644
 +        cghe->fontScale *= vrTextFit;
 +#endif
      cghe->font = UI_GetFontHandle(scrPlace, fontEnum, cghe->fontScale);
-@@ -653,2 +728,11 @@ void __cdecl GetHudElemInfo(int32_t localClientNum, const hudelem_s *elem, cg_hu
+@@ -642,2 +771,8 @@ void __cdecl GetHudElemInfo(int32_t localClientNum, const hudelem_s *elem, cg_hu
+         ConsolidateHudElemText(cghe, hudElemString);
++#ifdef KISAK_SP
++    CG_FitAdvice(scrPlace, elem, fontEnum, cghe);
++    char *const vrBreak = strchr(cghe->hudElemText, kVrAdviceBreak);
++    if (vrBreak != nullptr)
++        *vrBreak = '\n';
++#endif
+     if (cghe->hudElemLabel[0])
+@@ -652,3 +787,19 @@ void __cdecl GetHudElemInfo(int32_t localClientNum, const hudelem_s *elem, cg_hu
+     cghe->height = HudElemHeight(scrPlace, elem, cghe);
++#ifdef KISAK_SP
++    if (vrBreak != nullptr)
++    {
++        *vrBreak = kVrAdviceBreak;
++        cghe->height = (1.0f + kVrAdviceLeading) * cghe->fontHeight;
++    }
++#endif
      SetHudElemPos(&scrPlaceView[localClientNum], elem, cghe);
 +#ifdef KISAK_SP
 +    if (vrFitted && cghe->textWidth > 1.0f)
@@ -767,7 +838,7 @@ index 3ee683e..04dd225 100644
 +    }
 +#endif
  }
-@@ -670,2 +754,14 @@ double __cdecl HudElemStringWidth(const char *string, const cg_hudelem_t *cghe)
+@@ -670,2 +821,14 @@ double __cdecl HudElemStringWidth(const char *string, const cg_hudelem_t *cghe)
      v4 = (double)UI_TextWidth(string, 0, cghe->font, cghe->fontScale);
 +#ifdef KISAK_SP
 +    // An eye is taller than wide: the text is drawn wider than the flat
@@ -782,7 +853,7 @@ index 3ee683e..04dd225 100644
 +    }
 +#endif
      return (float)(v4 / CL_GetScreenAspectRatioDisplayPixel());
-@@ -1021,2 +1117,9 @@ void __cdecl GetHudElemOrg(
+@@ -1021,2 +1184,9 @@ void __cdecl GetHudElemOrg(
  
 +#ifdef KISAK_SP
 +    // The titles of a mission leave the bottom of the view to the subtitles.
@@ -792,6 +863,41 @@ index 3ee683e..04dd225 100644
 +        yVirtual -= 66.0f;
 +#endif
      y = ScrPlace_ApplyY(scrPlace, yVirtual, alignScreen & 7);
+@@ -1218,2 +1388,34 @@ void __cdecl DrawHudElemString(
+ 
++#ifdef KISAK_SP
++    if (char *const part = strchr(text, kVrAdviceBreak))
++    {
++        // Each line has its own middle; the second one keeps the colour.
++        const float middle = cghe->x + 0.5f * cghe->width;
++        const auto draw = [&](const char *const line, const float baseline)
++        {
++            CL_DrawTextPhysicalWithEffects(line, 0x7FFFFFFF, cghe->font,
++                middle - 0.5f * (float)HudElemStringWidth(line, cghe),
++                baseline, scaleX, textScale, cghe->color, 3, glowColor,
++                cgMedia.textDecodeCharacters,
++                cgMedia.textDecodeCharactersGlow, 0, 0, 0, 0);
++        };
++        char second[260] = "";
++        *part = '\0';
++        for (const char *at = text; at[0] != '\0'; ++at)
++        {
++            if (at[0] == '^' && at[1] >= '0' && at[1] <= '9')
++            {
++                second[0] = '^';
++                second[1] = at[1];
++                second[2] = '\0';
++            }
++        }
++        I_strncat(second, sizeof(second), part + 1);
++        draw(text, cghe->y + dy);
++        draw(second, cghe->y + (1.0f + kVrAdviceLeading) * dy);
++        *part = kVrAdviceBreak;
++        return;
++    }
++#endif
++
+     CL_DrawTextPhysicalWithEffects(
 diff --git a/src/cgame/cg_main.cpp b/src/cgame/cg_main.cpp
 index 9b3f710..861f09b 100644
 --- a/src/cgame/cg_main.cpp
@@ -2524,10 +2630,10 @@ index 0000000..5725fd3
 +} // namespace vr_hands
 diff --git a/src/cgame/cg_vr_panels.h b/src/cgame/cg_vr_panels.h
 new file mode 100644
-index 0000000..c10805d
+index 0000000..be027bb
 --- /dev/null
 +++ b/src/cgame/cg_vr_panels.h
-@@ -0,0 +1,1881 @@
+@@ -0,0 +1,1898 @@
 +#pragma once
 +
 +// Displays that live on the player's hands instead of in front of the eyes:
@@ -4271,16 +4377,33 @@ index 0000000..c10805d
 +        for (int slot = 0; slot < 4; ++slot)
 +        {
 +            const unsigned int weapon = CG_VrPouchWeapon(cg, slot);
++            if (((slots >> slot) & 1u) == 0u || weapon == 0u)
++            {
++                continue;
++            }
 +            const weaponInfo_s* const info =
-+                ((slots >> slot) & 1u) != 0u && weapon != 0u
-+                    ? CG_GetLocalClientWeaponInfo(0, weapon) : nullptr;
-+            if (info != nullptr && info->translatedDisplayName != nullptr)
++                CG_GetLocalClientWeaponInfo(0, weapon);
++            const char* name =
++                info != nullptr ? info->translatedDisplayName : nullptr;
++            if (name == nullptr || name[0] == '\0')
++            {
++                // The game gives no name to the designator of its air support.
++                name = std::strstr(BG_GetWeaponDef(weapon)->szInternalName,
++                           "_support") == nullptr ? ""
++                    : names[0] != '\0'
++                        ? (spanish ? "apoyo a\xE9reo" : "air support")
++                        : (spanish ? "Apoyo a\xE9reo" : "Air support");
++            }
++            if (name[0] != '\0')
 +            {
 +                const std::size_t length = std::strlen(names);
 +                std::snprintf(names + length, sizeof(names) - length, "%s%s",
-+                    length == 0u ? "" : (spanish ? " y " : " and "),
-+                    info->translatedDisplayName);
++                    length == 0u ? "" : (spanish ? " y " : " and "), name);
 +            }
++        }
++        if (names[0] == '\0')
++        {
++            notice = kNothing;
 +        }
 +        float place[3] = {};
 +        VR_GetChestPouchPlace(place);

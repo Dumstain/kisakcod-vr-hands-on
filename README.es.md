@@ -53,10 +53,11 @@ Con los botones de fábrica de KisakCOD VR en los controles Quest Touch, para di
 | Cambiar de arma | Agarre derecho en tu hombro derecho (rifle) o en tu cadera derecha (pistola), o pulsa **Y** |
 | Usar el C4 | Agarre derecho en el lado izquierdo de tu pecho. El gatillo izquierdo o **A** lo lanza, el gatillo derecho lo detona y con **Y** vuelves a tu arma |
 | Poner una claymore | Tómala del mismo lugar y pulsa el gatillo derecho |
+| Pedir apoyo aéreo | Cuando la misión te lo da: tómalo del mismo lugar, apunta al objetivo y pulsa el gatillo derecho |
 | Lanzar una granada | Agarre izquierdo en tu cadera izquierda, o en la derecha para aturdidoras y humo. Lánzala y suelta |
 | Ponerte la visión nocturna | Agarre izquierdo arriba de tu cabeza y baja la mano. Hacia arriba te la quitas |
 | Apuntar | Lleva la mira a tu ojo. Con la otra mano en el arma tiembla menos |
-| Usar los cañones del avión | Toca los botones de la mesa para cambiar de cañón, toma la palanca para mover la vista y dispara con el gatillo derecho |
+| Disparar desde el avión | Toca los botones de la mesa para cambiar de cañón, toma la palanca para mover la vista y dispara con el gatillo derecho |
 
 ## Instalar
 
@@ -82,9 +83,10 @@ Todo viene encendido. Para apagar algo, agrega una línea a `VR-User-Settings.ba
 ## Límites conocidos
 
 - Probado en una sola PC (RTX 4060 Laptop) con un Quest 3S por Virtual Desktop. Otros visores deberían funcionar igual que
-  con KisakCOD VR, pero nadie los ha probado todavía.
-- Más o menos uno de cada veinticinco arranques se congela antes de la presentación. Cierra `KisakCOD-sp.exe` en el
-  Administrador de tareas y vuelve a abrir.
+  con KisakCOD VR, pero nadie los ha probado todavía. La última ronda de cambios solo se ha comprobado con un visor simulado.
+- Las versiones anteriores se congelaban antes de la presentación más o menos una de cada veinticinco veces. En los últimos
+  cien arranques no pasó, pero no se encontró la causa: si ocurre, cierra `KisakCOD-sp.exe` en el Administrador de tareas y
+  vuelve a abrir.
 - Las misiones se abrieron y se probaron una por una, no se jugaron completas.
 - La cabina del avión y las salas de carga son una representación propia, no la copia de un avión real.
 

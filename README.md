@@ -53,10 +53,11 @@ With the factory buttons of KisakCOD VR on Quest Touch controllers, right-handed
 | Change weapon | Right grip at your right shoulder (rifle) or right hip (pistol), or press **Y** |
 | Use C4 | Right grip at the left side of your chest. Left trigger or **A** throws it, right trigger sets it off, **Y** goes back to your weapon |
 | Plant a claymore | Take it from the same place, then right trigger |
+| Call air support | When a mission gives it: take it from the same place, point at the target, right trigger |
 | Throw a grenade | Left grip at your left hip, or at the right hip for flash and smoke. Throw and let go |
 | Wear night vision | Left grip at the top of your head, then bring the hand down. Up to take it off |
 | Aim | Bring the sights to your eye. A second hand on the weapon steadies it |
-| Fly the gunship's guns | Touch the switches on the desk to change cannon, hold the stick to look around, right trigger to fire |
+| Fire from the gunship | Touch the switches on the desk to change cannon, hold the stick to look around, right trigger to fire |
 
 ## Install
 
@@ -82,8 +83,10 @@ Everything is on by default. To turn something off, add a line to `VR-User-Setti
 ## Known limits
 
 - Tested on one PC (RTX 4060 Laptop) with a Quest 3S through Virtual Desktop. Other headsets should work as far as
-  KisakCOD VR does, but nobody has tried them yet.
-- About one start in twenty-five freezes before the intro. End `KisakCOD-sp.exe` in Task Manager and start again.
+  KisakCOD VR does, but nobody has tried them yet. The last round of changes has only been checked with a simulated
+  headset so far.
+- Earlier builds froze before the intro about once in twenty-five starts. It has not happened in the last hundred, but the
+  cause was never found: if it does, end `KisakCOD-sp.exe` in Task Manager and start again.
 - The missions were opened and tried one by one, not played from beginning to end.
 - The gunship cabin and the loading rooms are my own representation, not a reproduction of a real aircraft.
 

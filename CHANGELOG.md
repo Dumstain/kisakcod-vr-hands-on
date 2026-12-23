@@ -12,4 +12,4 @@ First public version, for KisakCOD VR v0.10.0-beta.19.
 - Steadier camera and weapon, scopes that do not disappear, glow and per-eye sun effects.
 - Fixes: graphics card hang with shadows, camera jumps, rainbow colours on models, characters through walls, flashing gaps,
   one eye keeping old light, flickering bullet marks.
-- Texts in English and Spanish.
+- Texts in English and Spanish. The long advice of the missions fits in the headset's view.
