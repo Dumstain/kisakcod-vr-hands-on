@@ -82,12 +82,16 @@ Todo viene encendido. Para apagar algo, agrega una línea a `VR-User-Settings.ba
 
 ## Límites conocidos
 
+- Solo la campaña: ni multijugador ni LAN.
 - Probado en una sola PC (RTX 4060 Laptop) con un Quest 3S por Virtual Desktop. Otros visores deberían funcionar igual que
-  con KisakCOD VR, pero nadie los ha probado todavía. La última ronda de cambios solo se ha comprobado con un visor simulado.
+  con KisakCOD VR, pero nadie los ha probado todavía.
+- Jugadas con el visor hasta ahora: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up y casi toda One Shot, One
+  Kill. Las demás misiones se abrieron y se probaron una por una, no se jugaron completas.
+- Las escaleras de mano son incómodas: cuesta más trabajo subirlas del que debería.
+- En One Shot, One Kill la vista se puede meter bajo el suelo un momento al cargar a MacMillan.
 - Las versiones anteriores se congelaban antes de la presentación más o menos una de cada veinticinco veces. En los últimos
   cien arranques no pasó, pero no se encontró la causa: si ocurre, cierra `KisakCOD-sp.exe` en el Administrador de tareas y
   vuelve a abrir.
-- Las misiones se abrieron y se probaron una por una, no se jugaron completas.
 - La cabina del avión y las salas de carga son una representación propia, no la copia de un avión real.
 
 ## Compilarlo

@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dumstain <110738801+Dumstain@users.noreply.github.com>
-Date: Wed, 23 Dec 2026 12:04:16 -0600
+Date: Wed, 23 Dec 2026 19:36:13 -0600
 Subject: [PATCH] HANDS-ON: hands-on interaction overhaul for KisakCOD VR
  beta.19
 
@@ -14,77 +14,82 @@ Unofficial. Built on KisakCOD VR by jplakon and KisakCOD by SwagSoftware.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- scripts/sp/sp_files.cmake         |     2 +
- src/bgame/bg_pmove.cpp            |    10 +-
- src/bgame/bg_weapons.cpp          |    99 +-
- src/cgame/cg_camerashake.cpp      |     5 +
- src/cgame/cg_consolecmds.cpp      |     3 +-
- src/cgame/cg_draw.cpp             |   143 +-
- src/cgame/cg_draw.h               |    78 +
- src/cgame/cg_ents.cpp             |    14 +
- src/cgame/cg_event.cpp            |    27 +-
- src/cgame/cg_hudelem.cpp          |   202 +
- src/cgame/cg_main.cpp             |     8 +-
- src/cgame/cg_newdraw.cpp          |    32 +-
- src/cgame/cg_playerstate.cpp      |     8 +
- src/cgame/cg_rumble.cpp           |   403 +
- src/cgame/cg_rumble.h             |    35 +
- src/cgame/cg_view.cpp             |    37 +-
- src/cgame/cg_vr_hands.h           |  1090 +++
- src/cgame/cg_vr_panels.h          |  1898 ++++
- src/cgame/cg_weapons.cpp          |  3676 ++++++-
- src/client/cl_cgame.cpp           |     3 +-
- src/client/cl_console.cpp         |    77 +
- src/client/cl_input.cpp           |   240 +-
- src/client/cl_main.cpp            |     3 +-
- src/game/actor_navigation.cpp     |     6 +-
- src/game/g_scr_main.cpp           |    10 +-
- src/gfx_d3d/r_cinematic.cpp       |    14 +
- src/gfx_d3d/r_init.cpp            |    30 +
- src/gfx_d3d/r_rendercmds.cpp      |    89 +-
- src/gfx_d3d/r_rendercmds.h        |    24 +-
- src/gfx_d3d/r_rendertarget.cpp    |    35 +
- src/gfx_d3d/r_scene.cpp           |     4 +
- src/gfx_d3d/r_screenshot.cpp      |     6 +-
- src/gfx_d3d/r_state.cpp           |    18 +-
- src/gfx_d3d/r_utils.cpp           |    33 +-
- src/gfx_d3d/rb_backend.cpp        |   189 +-
- src/gfx_d3d/rb_backend.h          |     1 +
- src/gfx_d3d/rb_draw3d.cpp         |    78 +-
- src/gfx_d3d/rb_imagefilter.cpp    |     9 +
- src/gfx_d3d/rb_light.cpp          |    29 +-
- src/gfx_d3d/rb_sky.cpp            |    80 +-
- src/gfx_d3d/rb_sky.h              |     2 +-
- src/qcommon/cmd.cpp               |    15 +-
- src/qcommon/com_playerprofile.cpp |    13 +-
- src/qcommon/common.cpp            |    16 +
- src/server/sv_ccmds.cpp           |     7 +-
- src/ui/ui_expressions.cpp         |     7 +
- src/ui/ui_main.cpp                |    13 +-
- src/ui/ui_shared.cpp              |     8 +
- src/vr/vr_arms.h                  |   637 ++
- src/vr/vr_cabin_controls.h        |   272 +
- src/vr/vr_command_room.h          |  1590 ++++
- src/vr/vr_command_room_code.h     | 14193 ++++++++++++++++++++++++++++
- src/vr/vr_d3d9_capture.cpp        |    35 +-
- src/vr/vr_d3d9_capture.h          |    12 +-
- src/vr/vr_desktop_window.h        |   134 +
- src/vr/vr_fixed_screen.h          |   471 +
- src/vr/vr_gunplay.h               |  1016 ++
- src/vr/vr_gunship_cabin.h         |  1219 +++
- src/vr/vr_haptics.h               |   744 ++
- src/vr/vr_improvements.h          |  1074 +++
- src/vr/vr_openxr.cpp              |  5573 ++++++++++-
- src/vr/vr_openxr.h                |   356 +-
- src/vr/vr_room_looks.h            |   336 +
- src/vr/vr_room_mesh.h             |  2450 +++++
- src/vr/vr_room_paint.h            |  3280 +++++++
- src/vr/vr_room_props.h            |  1262 +++
- src/vr/vr_room_sets.h             |  1828 ++++
- src/vr/vr_sharp_picture.h         |   116 +
- src/win32/win_input.cpp           |     4 +
- tests/improvements_tests.cpp      |  2712 ++++++
- 70 files changed, 47907 insertions(+), 236 deletions(-)
+ scripts/sp/sp_files.cmake           |     2 +
+ src/bgame/bg_pmove.cpp              |    10 +-
+ src/bgame/bg_weapons.cpp            |    99 +-
+ src/cgame/cg_camerashake.cpp        |     5 +
+ src/cgame/cg_consolecmds.cpp        |     3 +-
+ src/cgame/cg_draw.cpp               |   147 +-
+ src/cgame/cg_draw.h                 |    78 +
+ src/cgame/cg_ents.cpp               |    14 +
+ src/cgame/cg_event.cpp              |    27 +-
+ src/cgame/cg_hudelem.cpp            |   202 +
+ src/cgame/cg_main.cpp               |     8 +-
+ src/cgame/cg_newdraw.cpp            |    32 +-
+ src/cgame/cg_playerstate.cpp        |     8 +
+ src/cgame/cg_rumble.cpp             |   403 +
+ src/cgame/cg_rumble.h               |    35 +
+ src/cgame/cg_view.cpp               |    37 +-
+ src/cgame/cg_vr_hands.h             |  1090 ++
+ src/cgame/cg_vr_panels.h            |  1898 ++++
+ src/cgame/cg_weapons.cpp            |  3676 ++++++-
+ src/client/cl_cgame.cpp             |     3 +-
+ src/client/cl_console.cpp           |    77 +
+ src/client/cl_input.cpp             |   240 +-
+ src/client/cl_main.cpp              |     3 +-
+ src/game/actor_navigation.cpp       |     6 +-
+ src/game/g_scr_main.cpp             |    10 +-
+ src/gfx_d3d/r_cinematic.cpp         |    14 +
+ src/gfx_d3d/r_init.cpp              |    30 +
+ src/gfx_d3d/r_rendercmds.cpp        |    89 +-
+ src/gfx_d3d/r_rendercmds.h          |    24 +-
+ src/gfx_d3d/r_rendertarget.cpp      |    35 +
+ src/gfx_d3d/r_scene.cpp             |     4 +
+ src/gfx_d3d/r_screenshot.cpp        |     6 +-
+ src/gfx_d3d/r_state.cpp             |    18 +-
+ src/gfx_d3d/r_utils.cpp             |    33 +-
+ src/gfx_d3d/rb_backend.cpp          |   189 +-
+ src/gfx_d3d/rb_backend.h            |     1 +
+ src/gfx_d3d/rb_draw3d.cpp           |    78 +-
+ src/gfx_d3d/rb_imagefilter.cpp      |     9 +
+ src/gfx_d3d/rb_light.cpp            |    29 +-
+ src/gfx_d3d/rb_sky.cpp              |    80 +-
+ src/gfx_d3d/rb_sky.h                |     2 +-
+ src/qcommon/cmd.cpp                 |    15 +-
+ src/qcommon/com_playerprofile.cpp   |    13 +-
+ src/qcommon/common.cpp              |    44 +
+ src/server/sv_ccmds.cpp             |     7 +-
+ src/ui/ui_expressions.cpp           |     7 +
+ src/ui/ui_main.cpp                  |    13 +-
+ src/ui/ui_shared.cpp                |     8 +
+ src/vr/vr_arms.h                    |   637 ++
+ src/vr/vr_cabin_controls.h          |   272 +
+ src/vr/vr_command_room.h            |  1590 +++
+ src/vr/vr_command_room_code.h       | 14193 ++++++++++++++++++++++++++
+ src/vr/vr_d3d9_capture.cpp          |    35 +-
+ src/vr/vr_d3d9_capture.h            |    12 +-
+ src/vr/vr_desktop_window.h          |   134 +
+ src/vr/vr_fixed_screen.h            |   471 +
+ src/vr/vr_gunplay.h                 |  1016 ++
+ src/vr/vr_gunship_cabin.h           |  1219 +++
+ src/vr/vr_haptics.h                 |   744 ++
+ src/vr/vr_improvements.h            |  1074 ++
+ src/vr/vr_log_thread.h              |   111 +
+ src/vr/vr_openxr.cpp                |  5725 ++++++++++-
+ src/vr/vr_openxr.h                  |   360 +-
+ src/vr/vr_room_looks.h              |   336 +
+ src/vr/vr_room_mesh.h               |  2450 +++++
+ src/vr/vr_room_paint.h              |  3280 ++++++
+ src/vr/vr_room_props.h              |  1262 +++
+ src/vr/vr_room_sets.h               |  1828 ++++
+ src/vr/vr_sharp_picture.h           |   116 +
+ src/vr/vr_viewer_feed.h             |   214 +
+ src/vr/vr_viewer_feed_layout.h      |    84 +
+ src/win32/win_crash_diagnostics.cpp |     6 +
+ src/win32/win_input.cpp             |     4 +
+ tests/improvements_tests.cpp        |  2712 +++++
+ tests/vr_log_thread_tests.cpp       |   115 +
+ 75 files changed, 48622 insertions(+), 239 deletions(-)
  create mode 100644 src/cgame/cg_rumble.cpp
  create mode 100644 src/cgame/cg_rumble.h
  create mode 100644 src/cgame/cg_vr_hands.h
@@ -99,13 +104,17 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  create mode 100644 src/vr/vr_gunship_cabin.h
  create mode 100644 src/vr/vr_haptics.h
  create mode 100644 src/vr/vr_improvements.h
+ create mode 100644 src/vr/vr_log_thread.h
  create mode 100644 src/vr/vr_room_looks.h
  create mode 100644 src/vr/vr_room_mesh.h
  create mode 100644 src/vr/vr_room_paint.h
  create mode 100644 src/vr/vr_room_props.h
  create mode 100644 src/vr/vr_room_sets.h
  create mode 100644 src/vr/vr_sharp_picture.h
+ create mode 100644 src/vr/vr_viewer_feed.h
+ create mode 100644 src/vr/vr_viewer_feed_layout.h
  create mode 100644 tests/improvements_tests.cpp
+ create mode 100644 tests/vr_log_thread_tests.cpp
 
 diff --git a/scripts/sp/sp_files.cmake b/scripts/sp/sp_files.cmake
 index e5ad06d..8d66786 100644
@@ -296,7 +305,7 @@ index 2eda21a..53d3874 100644
 +            CG_PlayRumbleOnClient(v1, v0);
          }
 diff --git a/src/cgame/cg_draw.cpp b/src/cgame/cg_draw.cpp
-index f63aeb6..eddee66 100644
+index f63aeb6..e1524ee 100644
 --- a/src/cgame/cg_draw.cpp
 +++ b/src/cgame/cg_draw.cpp
 @@ -27,2 +27,59 @@ CG_AddDeferredPhysicalSniperViewWeaponToScene(
@@ -468,13 +477,20 @@ index f63aeb6..eddee66 100644
 +        }
 +    }
  
-@@ -2026,3 +2138,4 @@ void __cdecl CG_DrawActive(int localClientNum)
+@@ -2009,3 +2121,5 @@ void __cdecl CG_DrawActive(int localClientNum)
+         VR_RecordRenderFramePose(
+-            frontEndDataOut->frameCount);
++            frontEndDataOut->frameCount,
++            leftEyeRefdef.vieworg,
++            leftEyeRefdef.viewaxis);
+     }
+@@ -2026,3 +2140,4 @@ void __cdecl CG_DrawActive(int localClientNum)
  
 -    VR_BeginStereoEyeRender(0u);
 +    if (!vrSceneOnScreen)
 +        VR_BeginStereoEyeRender(0u);
      CL_RenderScene(&leftEyeRefdef);
-@@ -2042,4 +2155,6 @@ void __cdecl CG_DrawActive(int localClientNum)
+@@ -2042,4 +2157,6 @@ void __cdecl CG_DrawActive(int localClientNum)
  
 -    VR_BeginStereoEyeRender(1u);
 -    CL_RenderScene(&rightEyeRefdef);
@@ -9777,14 +9793,45 @@ index ae14357..6348fed 100644
 +        || speedCounts && sys_info.configureGHz * 0.8999999761581421 > sys_configureGHz->current.value
          || sys_sysMB->current.integer > sys_info.sysMB + 32
 diff --git a/src/qcommon/common.cpp b/src/qcommon/common.cpp
-index 652e34c..db3a877 100644
+index 652e34c..3641e42 100644
 --- a/src/qcommon/common.cpp
 +++ b/src/qcommon/common.cpp
-@@ -49,2 +49,3 @@
+@@ -49,2 +49,4 @@
  #include <client/cl_scrn.h>
++#include "vr/vr_log_thread.h"
 +#include "vr/vr_openxr.h"
  #elif KISAK_MP
-@@ -1032,2 +1033,10 @@ void __cdecl Com_RunAutoExec(int localClientNum, int controllerIndex)
+@@ -419,2 +421,18 @@ void Com_Prefetch(const void* s, const uint32_t bytes, e_prefetch type)
+ 
++#ifdef KISAK_SP
++FILE* __cdecl FS_FileForHandle(int f);
++
++// KISAK_VR_LOG_THREAD
++// Read here and not with the other settings: they print to this log.
++static bool Com_LogHasThread()
++{
++    static const bool on = [] {
++        const char* const all = std::getenv("KISAK_VR_IMPROVEMENTS");
++        const char* const one = std::getenv("KISAK_VR_LOG_THREAD");
++        return !(all && *all == '0') && !(one && *one == '0');
++    }();
++    return on;
++}
++#endif
++
+ void __cdecl Com_LogPrintMessage(int channel, const char* msg)
+@@ -426,2 +444,10 @@ void __cdecl Com_LogPrintMessage(int channel, const char* msg)
+             Com_OpenLogFile();
++#ifdef KISAK_SP
++        if (logfile && Com_LogHasThread())
++        {
++            kisak::vr::Log().Put(
++                FS_FileForHandle(logfile), msg, strlen(msg));
++        }
++        else
++#endif
+         if (logfile)
+@@ -1032,2 +1058,10 @@ void __cdecl Com_RunAutoExec(int localClientNum, int controllerIndex)
      Cmd_ExecuteSingleCommand(localClientNum, controllerIndex, (char*)"exec autoexec_dev.cfg");
 +    // That file is a leftover of the original developers. It paints renderer
 +    // statistics and ambience names over the game. developer_script stays as
@@ -9795,7 +9842,7 @@ index 652e34c..db3a877 100644
 +        Dvar_SetFromStringByName("debug_hud", (char*)"off");
 +    }
  #endif
-@@ -1898,2 +1907,9 @@ void __cdecl Com_Frame_Try_Block_Function()
+@@ -1898,2 +1932,9 @@ void __cdecl Com_Frame_Try_Block_Function()
      iassert(msec > 0);
 +#ifdef KISAK_SP
 +    // The interval between two passes of this loop jitters while the headset
@@ -9805,6 +9852,12 @@ index 652e34c..db3a877 100644
 +    iassert(msec > 0);
 +#endif
      msec = Com_ModifyMsec(msec);
+@@ -2192,2 +2233,5 @@ void __cdecl Com_CloseLogfiles()
+     {
++#ifdef KISAK_SP
++        kisak::vr::Log().Drain(3000);
++#endif
+         FS_FCloseLogFile(logfile);
 diff --git a/src/server/sv_ccmds.cpp b/src/server/sv_ccmds.cpp
 index b412a7e..ced8958 100644
 --- a/src/server/sv_ccmds.cpp
@@ -30294,7 +30347,7 @@ index 0000000..37b2184
 +} // namespace kisak::vr::haptics
 diff --git a/src/vr/vr_improvements.h b/src/vr/vr_improvements.h
 new file mode 100644
-index 0000000..4a0f1dc
+index 0000000..b4cf3a2
 --- /dev/null
 +++ b/src/vr/vr_improvements.h
 @@ -0,0 +1,1074 @@
@@ -30317,7 +30370,7 @@ index 0000000..4a0f1dc
 +{
 +
 +// <KisakCOD VR version it is made for>-<our own count>.
-+inline constexpr char kImprovementsVersion[] = "HANDS-ON beta.19-1";
++inline constexpr char kImprovementsVersion[] = "HANDS-ON beta.19-2";
 +
 +// ---------------------------------------------------------------------------
 +// Steady game clock
@@ -31372,8 +31425,125 @@ index 0000000..4a0f1dc
 +}
 +
 +} // namespace kisak::vr::improvements
+diff --git a/src/vr/vr_log_thread.h b/src/vr/vr_log_thread.h
+new file mode 100644
+index 0000000..0ad6c6c
+--- /dev/null
++++ b/src/vr/vr_log_thread.h
+@@ -0,0 +1,111 @@
++#pragma once
++
++// KISAK_VR_LOG_THREAD
++//
++// The launcher asks the engine to put every line of the log on the disk at
++// once, and the thread that draws waited for the disk each time. A busy one (a
++// video being recorded on the same drive, an old one) can take seconds to
++// accept a line, and the picture and the sound stood still for all of them.
++// The lines go to a thread of their own, which writes them as they come.
++
++#include <chrono>
++#include <condition_variable>
++#include <cstddef>
++#include <cstdio>
++#include <mutex>
++#include <string>
++#include <thread>
++
++namespace kisak::vr
++{
++class LogThread
++{
++public:
++    // Never waits for the disk. What comes while it has not answered for very
++    // long is left out rather than filling the memory.
++    void Put(std::FILE* file, const char* text, const std::size_t length)
++    {
++        if (!file || !text || length == 0u)
++            return;
++        std::lock_guard<std::mutex> lock(mutex_);
++        file_ = file;
++        if (pending_.size() + length > kMost)
++        {
++            ++left_;
++            return;
++        }
++        if (left_ != 0u)
++        {
++            pending_ += "[VR][LOG] The disk did not answer; lines left out: ";
++            pending_ += std::to_string(left_);
++            pending_ += ".\n";
++            left_ = 0u;
++        }
++        pending_.append(text, length);
++        if (!running_)
++        {
++            running_ = true;
++            std::thread([this] { Run(); }).detach();
++        }
++        wake_.notify_one();
++    }
++
++    // Waits until everything handed over is in the file, but not longer. It
++    // is also called after a failure, when nobody may answer: it never blocks.
++    bool Drain(const unsigned int milliseconds)
++    {
++        const auto end = std::chrono::steady_clock::now() +
++            std::chrono::milliseconds(milliseconds);
++        for (;;)
++        {
++            if (mutex_.try_lock())
++            {
++                const bool done = pending_.empty() && !writing_;
++                mutex_.unlock();
++                if (done)
++                    return true;
++            }
++            if (std::chrono::steady_clock::now() >= end)
++                return false;
++            std::this_thread::sleep_for(std::chrono::milliseconds(2));
++        }
++    }
++
++private:
++    static constexpr std::size_t kMost = 4u << 20;
++
++    void Run()
++    {
++        std::string now;
++        std::unique_lock<std::mutex> lock(mutex_);
++        for (;;)
++        {
++            wake_.wait(lock, [this] { return !pending_.empty(); });
++            now.clear();
++            now.swap(pending_);
++            std::FILE* const file = file_;
++            writing_ = true;
++            lock.unlock();
++            std::fwrite(now.data(), 1u, now.size(), file);
++            std::fflush(file);
++            lock.lock();
++            writing_ = false;
++        }
++    }
++
++    std::mutex mutex_;
++    std::condition_variable wake_;
++    std::string pending_;
++    std::FILE* file_ = nullptr;
++    std::size_t left_ = 0u;
++    bool running_ = false;
++    bool writing_ = false;
++};
++
++// It lives until the process ends, like its thread.
++inline LogThread& Log()
++{
++    static LogThread* const log = new LogThread;
++    return *log;
++}
++} // namespace kisak::vr
 diff --git a/src/vr/vr_openxr.cpp b/src/vr/vr_openxr.cpp
-index c9b1231..3857fef 100644
+index c9b1231..5474c9d 100644
 --- a/src/vr/vr_openxr.cpp
 +++ b/src/vr/vr_openxr.cpp
 @@ -3,5 +3,10 @@
@@ -31402,38 +31572,40 @@ index c9b1231..3857fef 100644
 +extern const dvar_t* sv_mapname;
 +bool CL_HoldsVrCharge();
  #include "win32/win_crash_diagnostics.h"
-@@ -35,2 +48,6 @@ void __cdecl UI_MouseEvent(int localClientNum, int x, int y);
+@@ -35,2 +48,7 @@ void __cdecl UI_MouseEvent(int localClientNum, int x, int y);
  
 +// After Windows.h: it brings Direct3D with it.
 +#include "vr/vr_command_room.h"
 +#include "vr/vr_sharp_picture.h"
++#include "vr/vr_viewer_feed.h"
 +
  #include <algorithm>
-@@ -38,2 +55,3 @@ void __cdecl UI_MouseEvent(int localClientNum, int x, int y);
+@@ -38,2 +56,3 @@ void __cdecl UI_MouseEvent(int localClientNum, int x, int y);
  #include <atomic>
 +#include <bitset>
  #include <chrono>
-@@ -47,2 +65,3 @@ void __cdecl UI_MouseEvent(int localClientNum, int x, int y);
+@@ -47,2 +66,3 @@ void __cdecl UI_MouseEvent(int localClientNum, int x, int y);
  #include <string>
 +#include <utility>
  #include <vector>
-@@ -54,2 +73,4 @@ void VR_ProcessHudEditorRequest();
+@@ -54,2 +74,4 @@ void VR_ProcessHudEditorRequest();
  void VR_ProcessWeaponCalibrationRequest();
 +double VR_HapticSeconds();
 +void VR_StepHaptics();
  
-@@ -63,2 +84,5 @@ namespace VrGrenades = kisak::vr::grenade_interaction;
+@@ -63,2 +85,5 @@ namespace VrGrenades = kisak::vr::grenade_interaction;
  namespace VrHud = kisak::vr::hud;
 +namespace VrImprove = kisak::vr::improvements;
 +namespace VrHaptics = kisak::vr::haptics;
 +namespace VrGunplay = kisak::vr::gunplay;
  namespace VrInteractions = kisak::vr::interactions;
-@@ -66,2 +90,4 @@ namespace VrPackedLayout = kisak::vr::packed_layout;
+@@ -66,2 +91,5 @@ namespace VrPackedLayout = kisak::vr::packed_layout;
  namespace VrPrompts = kisak::vr::prompts;
 +namespace VrScreen = kisak::vr::fixed_screen;
 +namespace VrRoom = kisak::vr::command_room;
++namespace VrViewer = kisak::vr::viewer_feed;
  namespace VrWeaponProfiles = kisak::vr::weapon_profiles;
-@@ -178,2 +204,12 @@ XrAction g_vrNightVisionGestureGripAction = XR_NULL_HANDLE;
+@@ -178,2 +206,12 @@ XrAction g_vrNightVisionGestureGripAction = XR_NULL_HANDLE;
  
 +// How the fingers rest on the controllers. Only the drawn gloves use it.
 +struct VrFingerActions
@@ -31446,13 +31618,13 @@ index c9b1231..3857fef 100644
 +VrFingerActions g_vrFingerActions;
 +
  using VrInputTermActions = std::array<
-@@ -256,2 +292,5 @@ std::array<bool, kVrControllerCount>
+@@ -256,2 +294,5 @@ std::array<bool, kVrControllerCount>
  
 +std::array<VrHandTouch, kVrControllerCount>
 +    g_vrHandTouch = {};
 +
  std::uint64_t g_vrControllerDiagnosticFrame = 0u;
-@@ -284,2 +323,19 @@ std::mutex g_vrWeaponControllerPoseMutex;
+@@ -284,2 +325,19 @@ std::mutex g_vrWeaponControllerPoseMutex;
  
 +// Improvement layer state. Everything here belongs to the main thread.
 +VrImprove::SteadyClock g_vrSteadyClock;
@@ -31472,11 +31644,11 @@ index c9b1231..3857fef 100644
 +unsigned int g_vrImproveNewestPoseCount = 0u;
 +
  bool g_vrRightControllerWeaponPoseValid = false;
-@@ -532,2 +588,3 @@ ComPtr<ID3D11VertexShader> g_vrBlitVertexShader;
+@@ -532,2 +590,3 @@ ComPtr<ID3D11VertexShader> g_vrBlitVertexShader;
  ComPtr<ID3D11PixelShader> g_vrBlitPixelShader;
 +ComPtr<ID3D11PixelShader> g_vrSharpPixelShader;
  ComPtr<ID3D11PixelShader> g_vrScopePixelShader;
-@@ -567,2 +624,117 @@ bool g_vrLoggedMenuComfortScreen = false;
+@@ -567,2 +626,118 @@ bool g_vrLoggedMenuComfortScreen = false;
  
 +// Menus, loading and videos on a screen that stays still in the room. Main
 +// thread only.
@@ -31546,6 +31718,7 @@ index c9b1231..3857fef 100644
 +
 +// The room around the loading films. Main thread only.
 +VrRoom::Renderer g_vrCommandRoom;
++VrViewer::Sender g_vrViewer;
 +VrHaptics::Mixer g_vrHaptics;
 +VrHaptics::Listener g_vrHapticListener;
 +std::array<VrHaptics::Output, 2> g_vrHapticOutputs = {};
@@ -31594,7 +31767,7 @@ index c9b1231..3857fef 100644
 +XrTime g_vrLastBlinkTime = 0;
 +
  // KISAK_SP_VR_CANONICAL_MENU_ASPECT_V101
-@@ -590,2 +762,26 @@ float g_vrScopeAdsFraction = 0.0f;
+@@ -590,2 +765,26 @@ float g_vrScopeAdsFraction = 0.0f;
  float g_vrScopeAdsFovDegrees = 65.0f;
 +
 +// The improved telescopic sight. Guarded by g_vrScopeStateMutex.
@@ -31621,26 +31794,33 @@ index c9b1231..3857fef 100644
 +std::atomic<unsigned int> g_vrGlassFramesDrawn{0u};
 +std::atomic<int> g_vrWeaponHeft{0};
  bool g_vrLoggedFirstPhysicalScopeDraw = false;
-@@ -696,2 +892,5 @@ struct VrScopeRenderSnapshot
+@@ -696,2 +895,5 @@ struct VrScopeRenderSnapshot
      float radiusMeters = 0.0f;
 +    bool better = false;
 +    VrGunplay::Optic optic;
 +    float magnification = 1.0f;
  };
-@@ -699,2 +898,3 @@ struct VrScopeRenderSnapshot
+@@ -699,2 +901,3 @@ struct VrScopeRenderSnapshot
  VrScopeRenderSnapshot g_vrCapturedScopeSnapshot = {};
 +std::uint64_t g_vrCapturedScopeSnapshotNanoseconds = 0u;
  
-@@ -705,2 +905,3 @@ struct VrRenderPoseHistoryEntry
+@@ -705,4 +908,7 @@ struct VrRenderPoseHistoryEntry
      std::uint64_t recordedNanoseconds = 0u;
 +    XrTime displayTime = 0;
      std::array<XrView, kVrStereoEyeCount> views = {};
-@@ -718,2 +919,4 @@ std::uint64_t g_vrPublishedRenderPoseNanoseconds = 0u;
+     VrScopeRenderSnapshot scope;
++    float bodyYaw = 0.0f;
++    float worldPosition[3] = {};
+ };
+@@ -718,2 +924,7 @@ std::uint64_t g_vrPublishedRenderPoseNanoseconds = 0u;
  std::uint64_t g_vrCapturedRenderPoseNanoseconds = 0u;
 +XrTime g_vrPublishedRenderPoseDisplayTime = 0;
 +XrTime g_vrCapturedRenderPoseDisplayTime = 0;
++// Where the player stood in the captured picture, for KISAK_VR_VIEWER_FEED.
++float g_vrCapturedBodyYaw = 0.0f;
++float g_vrCapturedWorldPosition[3] = {};
  VrD3D9FrameMetadata g_vrCapturedStereoMetadata = {};
-@@ -1004,2 +1207,63 @@ struct VrConfiguratorSettings
+@@ -1004,2 +1215,64 @@ struct VrConfiguratorSettings
  
 +// The defaults are what this build plays with. KISAK_VR_IMPROVEMENTS=0, or the
 +// individual switch, returns to the beta.19 behaviour.
@@ -31697,6 +31877,7 @@ index c9b1231..3857fef 100644
 +    kisak::vr::desktop_window::Size desktopSize =
 +        kisak::vr::desktop_window::kStandard;
 +    float desktopRate = 30.0f;
++    bool viewerFeed = false;
 +    bool eyeEffects = true;
 +    float glow = 1.0f;
 +    bool skipHidden = true;
@@ -31704,7 +31885,7 @@ index c9b1231..3857fef 100644
 +};
 +
  float VR_ReadConfiguratorFloat(
-@@ -2191,2 +2455,307 @@ const VrConfiguratorSettings& VR_GetConfiguratorSettings()
+@@ -2191,2 +2464,310 @@ const VrConfiguratorSettings& VR_GetConfiguratorSettings()
  
 +const VrImprovementSettings& VR_GetImprovementSettings()
 +{
@@ -31741,6 +31922,7 @@ index c9b1231..3857fef 100644
 +            loaded.gunnerScreen = false;
 +            loaded.cabinControls = false;
 +            loaded.desktopWindow = false;
++            loaded.viewerFeed = false;
 +            loaded.eyeEffects = false;
 +            loaded.glow = 0.0f;
 +            loaded.skipHidden = false;
@@ -31878,6 +32060,8 @@ index c9b1231..3857fef 100644
 +            std::getenv("KISAK_VR_DESKTOP_WINDOW"), &loaded.desktopSize);
 +        loaded.desktopRate = VR_ReadConfiguratorFloat(
 +            "KISAK_VR_DESKTOP_WINDOW_FPS", loaded.desktopRate, 1.0f, 240.0f);
++        loaded.viewerFeed = VR_ReadConfiguratorToggle(
++            "KISAK_VR_VIEWER_FEED", loaded.viewerFeed);
 +        loaded.eyeEffects = VR_ReadConfiguratorToggle(
 +            "KISAK_VR_EYE_EFFECTS", loaded.eyeEffects);
 +        loaded.glow = VR_ReadConfiguratorFloat(
@@ -32012,12 +32196,12 @@ index c9b1231..3857fef 100644
 +}
 +
  void VR_EnsureHudLayoutInitialized()
-@@ -2390,2 +2959,4 @@ bool g_vrMenuConfirmHeld = false;
+@@ -2390,2 +2971,4 @@ bool g_vrMenuConfirmHeld = false;
  bool g_vrMenuBackHeld = false;
 +// The fire button as it is, for choosing options. Main thread only.
 +bool g_vrMenuTriggerHeld = false;
  
-@@ -2415,2 +2986,9 @@ struct VrManualMagazineReloadState
+@@ -2415,2 +2998,9 @@ struct VrManualMagazineReloadState
      std::uint32_t commitUntilMilliseconds = 0u;
 +    VrImprove::HipGrab hipGrab;
 +    VrImprove::HoldReload holdReload;
@@ -32027,7 +32211,7 @@ index c9b1231..3857fef 100644
 +    std::uint32_t ejectRequestedUntilMilliseconds = 0u;
 +    int updatedAtGameTime = 0;
      float magazineWellOrigin[3] = {};
-@@ -2506,2 +3084,87 @@ VrManualGrenadeState
+@@ -2506,2 +3096,87 @@ VrManualGrenadeState
  
 +// What the hands do to a weapon besides its magazine: the bolt, the pump, the
 +// shells and the holsters. Guarded by g_vrWeaponControllerPoseMutex.
@@ -32115,7 +32299,7 @@ index c9b1231..3857fef 100644
 +}
 +
  
-@@ -4093,3 +4756,7 @@ float4 PSScope(PixelInput input) : SV_TARGET
+@@ -4093,3 +4768,7 @@ float4 PSScope(PixelInput input) : SV_TARGET
  
 -    if (lensRadius > 1.0f)
 +    // scopeReticle: x = part of the picture that the rim reaches, y = outer
@@ -32124,13 +32308,13 @@ index c9b1231..3857fef 100644
 +
 +    if (lensRadius > (improved ? scopeReticle.y : 1.0f))
      {
-@@ -4115,3 +4782,4 @@ float4 PSScope(PixelInput input) : SV_TARGET
+@@ -4115,3 +4794,4 @@ float4 PSScope(PixelInput input) : SV_TARGET
                  dedicatedScopeLensDelta *
 -                    scopeSample.zw,
 +                    scopeSample.zw *
 +                    (improved ? scopeReticle.x : 1.0f),
              scopeBounds.xz,
-@@ -4160,2 +4828,82 @@ float4 PSScope(PixelInput input) : SV_TARGET
+@@ -4160,2 +4840,82 @@ float4 PSScope(PixelInput input) : SV_TARGET
  
 +    if (improved)
 +    {
@@ -32213,7 +32397,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      float3 sharpenedScope =
-@@ -4336,2 +5084,18 @@ float4 PSScope(PixelInput input) : SV_TARGET
+@@ -4336,2 +5096,18 @@ float4 PSScope(PixelInput input) : SV_TARGET
  
 +    if (VR_GetImprovementSettings().sharpPicture)
 +    {
@@ -32232,23 +32416,23 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (fsrShadersCompiled)
-@@ -5058,2 +5822,4 @@ std::uint32_t VR_GetCapturedMainStereoWidth()
+@@ -5058,2 +5834,4 @@ std::uint32_t VR_GetCapturedMainStereoWidth()
  // KISAK_SP_VR_FIXED_SCOPE_BINOCULAR_RETICLE_FIX_V2
 +bool g_vrFixedScopeOnEye = false;
 +
  void VR_UpdateCompositorConstantsForEye(
-@@ -5179,3 +5945,5 @@ void VR_UpdateCompositorConstantsForEye(
+@@ -5179,3 +5957,5 @@ void VR_UpdateCompositorConstantsForEye(
      constants.fixedScopeZoom[2] = 0.0f;
 -    constants.fixedScopeZoom[3] = 0.0f;
 +    constants.fixedScopeZoom[3] =
 +        VR_GetImprovementSettings().pictureSharpness;
 +    g_vrFixedScopeOnEye = fixedScopedTurretActive;
  
-@@ -5332,2 +6100,3 @@ void VR_RecordCapturedStereoPose(
+@@ -5332,2 +6112,3 @@ void VR_RecordCapturedStereoPose(
      std::uint64_t matchedPoseNanoseconds = 0u;
 +    XrTime matchedDisplayTime = 0;
      bool matched = false;
-@@ -5341,16 +6110,22 @@ void VR_RecordCapturedStereoPose(
+@@ -5341,16 +6122,25 @@ void VR_RecordCapturedStereoPose(
  
 -        for (const VrRenderPoseHistoryEntry& entry :
 -             g_vrRenderPoseHistory)
@@ -32269,6 +32453,9 @@ index c9b1231..3857fef 100644
 +                entry->recordedNanoseconds;
 +            matchedDisplayTime = entry->displayTime;
 +            poseAvailable = true;
++            g_vrCapturedBodyYaw = entry->bodyYaw;
++            std::memcpy(g_vrCapturedWorldPosition, entry->worldPosition,
++                sizeof(g_vrCapturedWorldPosition));
 +
 +            // An unmatched capture must not use a newer lens over older
 +            // weapon pixels.
@@ -32283,7 +32470,7 @@ index c9b1231..3857fef 100644
 -                break;
 +                matchedScope = entry->scope;
              }
-@@ -5359,3 +6134,16 @@ void VR_RecordCapturedStereoPose(
+@@ -5359,3 +6149,16 @@ void VR_RecordCapturedStereoPose(
  
 -    if (!matched)
 +    if (matched)
@@ -32301,7 +32488,7 @@ index c9b1231..3857fef 100644
 +
 +    if (!poseAvailable)
      {
-@@ -5377,5 +6165,18 @@ void VR_RecordCapturedStereoPose(
+@@ -5377,5 +6180,18 @@ void VR_RecordCapturedStereoPose(
      // An unmatched capture must not use a newer lens over older weapon pixels.
 -    g_vrCapturedScopeSnapshot = matchedScope;
 +    // An older one is a hair out of place for a frame; none at all is the
@@ -32321,7 +32508,7 @@ index c9b1231..3857fef 100644
 +    g_vrCapturedRenderPoseDisplayTime =
 +        matched ? matchedDisplayTime : 0;
  
-@@ -7042,13 +7843,23 @@ void VR_PublishHeadOrientation(
+@@ -7042,13 +7858,23 @@ void VR_PublishHeadOrientation(
  
 -        const float openXrDeltaX =
 +        VrHeadVector openXrDelta = {
@@ -32353,7 +32540,7 @@ index c9b1231..3857fef 100644
 +        const float openXrDeltaY = openXrDelta.y;
 +        const float openXrDeltaZ = openXrDelta.z;
  
-@@ -8440,5 +9251,10 @@ void VR_RenderPhysicalSniperScope(
+@@ -8440,5 +9266,10 @@ void VR_RenderPhysicalSniperScope(
      const VrScopeRenderSnapshot& scope = g_vrCapturedScopeSnapshot;
 +    if (eyeIndex == 0u && g_vrGlassInUse.load())
 +    {
@@ -32365,13 +32552,13 @@ index c9b1231..3857fef 100644
 +    if ((!g_vrCapturedStereoPoseMatched && !scope.better) ||
 +        !scope.active || !scope.poseValid ||
          adsFraction <= 0.01f || adsFovDegrees <= 1.0f)
-@@ -8450,3 +9266,4 @@ void VR_RenderPhysicalSniperScope(
+@@ -8450,3 +9281,4 @@ void VR_RenderPhysicalSniperScope(
      const auto& scopeAxisCameraLocal = scope.axisCameraLocal;
 -    const float scopeLensRadiusMeters = scope.radiusMeters;
 +    const float scopeLensRadiusMeters =
 +        scope.better ? scope.optic.radius : scope.radiusMeters;
      XrPosef capturedHead = {};
-@@ -8754,2 +9571,18 @@ void VR_RenderPhysicalSniperScope(
+@@ -8754,2 +9586,18 @@ void VR_RenderPhysicalSniperScope(
  
 +    if (dedicatedScopeSource && scope.better)
 +    {
@@ -32390,7 +32577,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (dedicatedScopeSource)
-@@ -8980,2 +9813,7 @@ void VR_RenderPhysicalSniperScope(
+@@ -8980,2 +9828,7 @@ void VR_RenderPhysicalSniperScope(
  
 +    if (eyeIndex == 0u && g_vrGlassInUse.load())
 +    {
@@ -32398,7 +32585,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (!g_vrLoggedFirstPhysicalScopeDraw)
-@@ -9073,2 +9911,14 @@ void VR_DestroyControllerInput()
+@@ -9073,2 +9926,14 @@ void VR_DestroyControllerInput()
  
 +    for (XrAction* const action :
 +         {&g_vrFingerActions.grip, &g_vrFingerActions.trigger,
@@ -32413,7 +32600,7 @@ index c9b1231..3857fef 100644
 +    g_vrHandTouch = {};
 +
      for (auto& actionBindings : g_vrInputTermActions)
-@@ -9887,2 +10737,59 @@ XrAction VR_FindInputTermActionForPhysicalSource(
+@@ -9887,2 +10752,59 @@ XrAction VR_FindInputTermActionForPhysicalSource(
  
 +// Visits every place of a controller that tells how the fingers rest on it.
 +template <typename Visit>
@@ -32473,7 +32660,7 @@ index c9b1231..3857fef 100644
 +}
 +
  bool VR_SuggestControllerBindings()
-@@ -10088,2 +10995,12 @@ bool VR_SuggestControllerBindings()
+@@ -10088,2 +11010,12 @@ bool VR_SuggestControllerBindings()
  
 +        // How the fingers rest is a courtesy: a runtime that does not know
 +        // one of these must still get everything above.
@@ -32486,12 +32673,12 @@ index c9b1231..3857fef 100644
 +            });
 +
          XrInteractionProfileSuggestedBinding suggestion{
-@@ -10097,3 +11014,3 @@ bool VR_SuggestControllerBindings()
+@@ -10097,3 +11029,3 @@ bool VR_SuggestControllerBindings()
  
 -        const XrResult result =
 +        XrResult result =
              xrSuggestInteractionProfileBindings(
-@@ -10102,2 +11019,19 @@ bool VR_SuggestControllerBindings()
+@@ -10102,2 +11034,19 @@ bool VR_SuggestControllerBindings()
  
 +        if (XR_FAILED(result) && bindings.size() > needed)
 +        {
@@ -32511,7 +32698,7 @@ index c9b1231..3857fef 100644
 +        }
 +
          if (XR_FAILED(result))
-@@ -10224,2 +11158,19 @@ bool VR_CreateControllerActions()
+@@ -10224,2 +11173,19 @@ bool VR_CreateControllerActions()
  
 +    if (VR_GetImprovementSettings().liveHands)
 +    {
@@ -32531,7 +32718,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      const VrConfiguratorSettings& configurable =
-@@ -10641,2 +11592,51 @@ bool VR_GetControllerBooleanState(
+@@ -10641,2 +11607,51 @@ bool VR_GetControllerBooleanState(
  
 +void VR_PublishHandTouch(
 +    const std::uint32_t handIndex, const VrHandTouch& touch)
@@ -32583,7 +32770,7 @@ index c9b1231..3857fef 100644
 +}
 +
  bool VR_LocateControllerSpace(
-@@ -10850,2 +11850,32 @@ VR_UpdateNightVisionVisorGesture(
+@@ -10850,2 +11865,32 @@ VR_UpdateNightVisionVisorGesture(
  
 +// The tremor of the hands grows with whatever the glass enlarges, and a long
 +// weapon held with one hand trails behind a quick swing.
@@ -32616,11 +32803,11 @@ index c9b1231..3857fef 100644
 +}
 +
  void VR_PublishLeftControllerForegripPose(
-@@ -10875,2 +11905,3 @@ void VR_PublishLeftControllerForegripPose(
+@@ -10875,2 +11920,3 @@ void VR_PublishLeftControllerForegripPose(
          g_vrLeftControllerPositionSampleMilliseconds = 0u;
 +        g_vrSupportHandPositionFilter = {};
          return;
-@@ -10878,2 +11909,24 @@ void VR_PublishLeftControllerForegripPose(
+@@ -10878,2 +11924,24 @@ void VR_PublishLeftControllerForegripPose(
  
 +    // The supporting hand steers the barrel, so its tremor needs the same
 +    // treatment as the weapon hand. The original passed it through raw.
@@ -32645,7 +32832,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      const XrQuaternionf headOrientation =
-@@ -10896,7 +11949,7 @@ void VR_PublishLeftControllerForegripPose(
+@@ -10896,7 +11964,7 @@ void VR_PublishLeftControllerForegripPose(
      const VrHeadVector controllerOffsetOpenXr = {
 -        controllerGripPose.position.x -
 +        gripPosition.x -
@@ -32656,7 +32843,7 @@ index c9b1231..3857fef 100644
 -        controllerGripPose.position.z -
 +        gripPosition.z -
              headCenter.z,
-@@ -11099,4 +12152,10 @@ void VR_PublishLeftControllerForegripPose(
+@@ -11099,4 +12167,10 @@ void VR_PublishLeftControllerForegripPose(
  
 +    if (!interactionGripPressed)
 +    {
@@ -32667,7 +32854,7 @@ index c9b1231..3857fef 100644
          supportGripPressed &&
 +        !g_vrManualMagazineReload.spentGrip.active &&
          g_vrManualMagazineReload.stage ==
-@@ -11211,3 +12270,58 @@ void VR_PublishRightControllerWeaponPose(
+@@ -11211,3 +12285,58 @@ void VR_PublishRightControllerWeaponPose(
  
 -        if (!g_vrRightControllerWeaponFilterValid)
 +        if (VR_GetImprovementSettings().adaptiveAim)
@@ -32727,7 +32914,7 @@ index c9b1231..3857fef 100644
 +        }
 +        else if (!g_vrRightControllerWeaponFilterValid)
          {
-@@ -11303,2 +12417,19 @@ void VR_PublishRightControllerWeaponPose(
+@@ -11303,2 +12432,19 @@ void VR_PublishRightControllerWeaponPose(
              g_vrRightControllerFilteredAimOrientation;
 +
 +        if (g_vrSceneOnScreen.load())
@@ -32747,7 +32934,7 @@ index c9b1231..3857fef 100644
 +            return;
 +        }
      }
-@@ -11348,2 +12479,33 @@ void VR_PublishRightControllerWeaponPose(
+@@ -11348,2 +12494,33 @@ void VR_PublishRightControllerWeaponPose(
  
 +    if (VR_GetImprovementSettings().holsters ||
 +        VR_GetImprovementSettings().chestPouch)
@@ -32781,7 +32968,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      const VrHeadVector controllerPositionCod =
-@@ -11680,2 +12842,40 @@ void VR_UpdatePoseFocusAimFromControllers()
+@@ -11680,2 +12857,40 @@ void VR_UpdatePoseFocusAimFromControllers()
      }
 +
 +    // The original only knew about aiming with both hands on the weapon, by
@@ -32822,14 +33009,14 @@ index c9b1231..3857fef 100644
 +        }
 +    }
      {
-@@ -11683,3 +12883,5 @@ void VR_UpdatePoseFocusAimFromControllers()
+@@ -11683,3 +12898,5 @@ void VR_UpdatePoseFocusAimFromControllers()
          // Explicit Aim is independent of automatic pose detection.
 -        g_vrPoseFocusAimHeld = currentHeld || g_vrConfiguredAimHeld;
 +        g_vrPoseFocusAimHeld =
 +            currentHeld || g_vrConfiguredAimHeld || alongSights;
 +        g_vrAimingNow.store(g_vrPoseFocusAimHeld);
      }
-@@ -12159,4 +13361,46 @@ bool VR_UpdateHudEditorInput(
+@@ -12159,4 +13376,46 @@ bool VR_UpdateHudEditorInput(
  
 +// The button that closes a menu is still down when the game comes back. It
 +// belongs to the menu: the game sees it again only after it has been let go,
@@ -32877,13 +33064,13 @@ index c9b1231..3857fef 100644
 -    const VrInputHeldState& inputHeld,
 +    const VrInputHeldState& sampledHeld,
      const VrInputVectorState& inputVectors,
-@@ -12166,2 +13410,5 @@ void VR_ApplyControllerInputState(
+@@ -12166,2 +13425,5 @@ void VR_ApplyControllerInputState(
  {
 +    const VrInputHeldState inputHeld = VR_HoldBackMenuButtons(sampledHeld);
 +    g_vrMenuTriggerHeld = sampledHeld[
 +        static_cast<std::size_t>(VrInput::Action::Attack)];
      const auto isHeld = [&inputHeld](
-@@ -12313,2 +13560,12 @@ void VR_ApplyControllerInputState(
+@@ -12313,2 +13575,12 @@ void VR_ApplyControllerInputState(
  
 +        // The objectives are in the pause menu, also for the tutorial that
 +        // asks to look at them. Afterwards the game is already paused.
@@ -32896,7 +33083,7 @@ index c9b1231..3857fef 100644
 +        }
 +
          CL_KeyEvent(0, 27, 1, eventTime);
-@@ -12378,4 +13635,8 @@ void VR_ApplyControllerInputState(
+@@ -12378,4 +13650,8 @@ void VR_ApplyControllerInputState(
  
 +    g_vrWeaponHandGrip = isHeld(VrInput::Action::GrenadeLauncher) ||
 +        isHeld(VrInput::Action::Offhand);
@@ -32906,7 +33093,7 @@ index c9b1231..3857fef 100644
 -        !Key_IsCatcherActive(0, 0x10);
 +        !Key_IsCatcherActive(0, 0x10) && !g_vrSceneOnScreen.load();
  
-@@ -12384,2 +13645,18 @@ void VR_ApplyControllerInputState(
+@@ -12384,2 +13660,18 @@ void VR_ApplyControllerInputState(
  
 +    const int holsterZone =
 +        g_vrHolsterZone.load() & g_vrHolsterContents.load();
@@ -32925,7 +33112,7 @@ index c9b1231..3857fef 100644
 +    s_vrLastHolsterZone = holsterZone;
 +
      for (const DirectMissionBinding& binding :
-@@ -12402,4 +13679,12 @@ void VR_ApplyControllerInputState(
+@@ -12402,4 +13694,12 @@ void VR_ApplyControllerInputState(
  
 -            CL_KeyEvent(0, binding.key, 1, eventTime);
 -            CL_KeyEvent(0, binding.key, 0, eventTime);
@@ -32940,7 +33127,7 @@ index c9b1231..3857fef 100644
 +                CL_KeyEvent(0, binding.key, 0, eventTime);
 +            }
              firedMissionShortcut = true;
-@@ -12598,2 +13883,11 @@ void VR_UpdateTwoHandWeaponTargetFromPublishedPoses()
+@@ -12598,2 +13898,11 @@ void VR_UpdateTwoHandWeaponTargetFromPublishedPoses()
  
 +    if (logTwoHandEngaged)
 +    {
@@ -32952,7 +33139,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (VR_VerboseDiagnosticsEnabled() &&
-@@ -12627,2 +13921,16 @@ void VR_UpdateControllerActions(
+@@ -12627,2 +13936,16 @@ void VR_UpdateControllerActions(
  
 +    {
 +        const double sampleSeconds =
@@ -32969,12 +33156,12 @@ index c9b1231..3857fef 100644
 +    }
 +
      XrActiveActionSet activeActionSet = {};
-@@ -13273,2 +14581,4 @@ void VR_UpdateControllerActions(
+@@ -13273,2 +14596,4 @@ void VR_UpdateControllerActions(
  
 +        VR_SampleHandTouch(handIndex, handPath);
 +
          if (VR_VerboseDiagnosticsEnabled() &&
-@@ -13669,2 +14979,9 @@ bool VR_CreateSwapchains()
+@@ -13669,2 +14994,9 @@ bool VR_CreateSwapchains()
  
 +            // The game keeps drawing at its own size; only the copy that the
 +            // headset receives has every pixel it asks for.
@@ -32984,7 +33171,7 @@ index c9b1231..3857fef 100644
 +            }
 +
              const char* requestedOutputScale =
-@@ -14126,2 +15443,16 @@ void VR_PollEvents()
+@@ -14126,2 +15458,16 @@ void VR_PollEvents()
  
 +            case XR_TYPE_EVENT_DATA_REFERENCE_SPACE_CHANGE_PENDING:
 +            {
@@ -33001,7 +33188,7 @@ index c9b1231..3857fef 100644
 +            }
 +
              default:
-@@ -14169,2 +15500,1225 @@ void VR_SendMenuKeyTap(
+@@ -14169,2 +15515,1317 @@ void VR_SendMenuKeyTap(
  
 +
 +VrScreen::Vec3 VR_ScreenVector(const XrVector3f& value)
@@ -34180,6 +34367,98 @@ index c9b1231..3857fef 100644
 +    VR_DrawScreenQuad(g_vrScreenResources.veilShader.Get(), corners, nullptr);
 +}
 +
++// KISAK_VR_VIEWER_FEED: what this eye sees, for a program that records it.
++void VR_FeedViewer(
++    ID3D11Texture2D* const picture, const XrView& view,
++    const VrFlatContent content, const XrTime shownAt)
++{
++    static bool logged = false;
++    if (!g_vrViewer.Open(g_vrD3dDevice.Get()))
++    {
++        if (!logged)
++        {
++            Com_PrintWarning(
++                0, "[VR][VIEWER] The picture cannot be shared.\n");
++            logged = true;
++        }
++        return;
++    }
++    if (!g_vrViewer.Wanted())
++    {
++        return;
++    }
++
++    VrViewer::Picture about = {};
++    about.shownAt = shownAt;
++    about.gamePicture = g_vrUploadedStereoSerial;
++    about.orientation[0] = view.pose.orientation.x;
++    about.orientation[1] = view.pose.orientation.y;
++    about.orientation[2] = view.pose.orientation.z;
++    about.orientation[3] = view.pose.orientation.w;
++    about.position[0] = view.pose.position.x;
++    about.position[1] = view.pose.position.y;
++    about.position[2] = view.pose.position.z;
++    about.tangents[0] = std::tan(view.fov.angleLeft);
++    about.tangents[1] = std::tan(view.fov.angleRight);
++    about.tangents[2] = std::tan(view.fov.angleDown);
++    about.tangents[3] = std::tan(view.fov.angleUp);
++    about.content = static_cast<std::uint32_t>(content);
++    about.connection =
++        static_cast<std::uint32_t>(clientUIActives[0].connectionState);
++    about.bodyYaw = g_vrCapturedBodyYaw;
++    std::memcpy(about.worldPosition, g_vrCapturedWorldPosition,
++        sizeof(about.worldPosition));
++    if (sv_mapname != nullptr && sv_mapname->current.string != nullptr)
++    {
++        std::snprintf(
++            about.map, sizeof(about.map), "%s", sv_mapname->current.string);
++    }
++    const bool sent = g_vrViewer.Send(
++        g_vrD3dDevice.Get(), g_vrD3dContext.Get(), picture, about);
++    if (!logged)
++    {
++        if (sent)
++        {
++            Com_Printf(
++                0, "[VR][VIEWER] Another program receives the picture of "
++                   "one eye.\n");
++        }
++        else
++        {
++            Com_PrintWarning(
++                0, "[VR][VIEWER] No shared textures; nothing is sent.\n");
++        }
++        logged = true;
++    }
++}
++
++// A small red lamp, high to the left, while the other program records. It is
++// drawn after the picture was handed over, so the recording does not have it.
++void VR_DrawRecordingLamp(const XrFovf& fov)
++{
++    constexpr float kAcross = -0.36f;
++    constexpr float kUpward = 0.33f;
++    constexpr float kRadius = 0.0125f;
++    const VrScreen::EyeTangents tangents = VR_ScreenTangents(fov);
++    std::array<VrScreenVertex, 4> dot = {};
++    for (int corner = 0; corner < 4; ++corner)
++    {
++        const float u = (corner & 1) != 0 ? 1.0f : 0.0f;
++        const float v = (corner & 2) != 0 ? 1.0f : 0.0f;
++        const float x = kAcross + (2.0f * u - 1.0f) * kRadius;
++        const float y = kUpward + (1.0f - 2.0f * v) * kRadius;
++        dot[corner] = {
++            {2.0f * (x - tangents.left) / (tangents.right - tangents.left) -
++                 1.0f,
++             2.0f * (y - tangents.down) / (tangents.up - tangents.down) - 1.0f,
++             0.5f, 1.0f},
++            {0.0f, 0.0f, u, v},
++            {0.45f, 0.02f, 0.015f, 0.9f},
++        };
++    }
++    VR_DrawScreenQuad(g_vrScreenResources.dotShader.Get(), dot, nullptr);
++}
++
 +// Follows the weapon hand's ray over the fixed screen. Returns true and the
 +// place inside the picture when the ray should move the menu cursor.
 +bool VR_TrackMenuRay(const bool stickInUse, float* const u, float* const v)
@@ -34227,11 +34506,11 @@ index c9b1231..3857fef 100644
 +}
 +
  void VR_UpdateMenuControllerNavigation()
-@@ -14197,2 +16751,3 @@ void VR_UpdateMenuControllerNavigation()
+@@ -14197,2 +16858,3 @@ void VR_UpdateMenuControllerNavigation()
          lastUpdateTime = currentTime;
 +        g_vrMenuCursor = {};
          return;
-@@ -14229,2 +16784,18 @@ void VR_UpdateMenuControllerNavigation()
+@@ -14229,2 +16891,18 @@ void VR_UpdateMenuControllerNavigation()
  
 +    // Pointing at an option and pulling the trigger is what every headset
 +    // menu does. A button already down when the menu opened is not a click.
@@ -34250,7 +34529,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      // KISAK_SP_VR_CENTERED_SCRIPT_MODAL_V75
-@@ -14407,2 +16978,15 @@ void VR_UpdateMenuControllerNavigation()
+@@ -14407,2 +17085,15 @@ void VR_UpdateMenuControllerNavigation()
  
 +    float rayU = 0.0f;
 +    float rayV = 0.0f;
@@ -34266,7 +34545,7 @@ index c9b1231..3857fef 100644
 +    g_vrMenuCursor.v = cursorY / static_cast<float>(cursorHeight - 1u);
 +
      if (cursorMoved)
-@@ -14415,2 +16999,34 @@ void VR_UpdateMenuControllerNavigation()
+@@ -14415,2 +17106,34 @@ void VR_UpdateMenuControllerNavigation()
  
 +    if (g_vrFixedScreenActive && VR_GetImprovementSettings().menuPointer)
 +    {
@@ -34301,7 +34580,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (confirmHeld &&
-@@ -14458,2 +17074,18 @@ bool VR_RenderSolidColorFrame(
+@@ -14458,2 +17181,18 @@ bool VR_RenderSolidColorFrame(
  
 +    // The scene built from these poses is shown about two display periods
 +    // later. Ask for the head and hands at that moment. Menus are composed and
@@ -34320,12 +34599,12 @@ index c9b1231..3857fef 100644
 +    }
 +
      viewLocateInfo.viewConfigurationType =
-@@ -14461,3 +17093,3 @@ bool VR_RenderSolidColorFrame(
+@@ -14461,3 +17200,3 @@ bool VR_RenderSolidColorFrame(
      viewLocateInfo.displayTime =
 -        frameState.predictedDisplayTime;
 +        poseTime;
      viewLocateInfo.space = g_vrAppSpace;
-@@ -14477,2 +17109,19 @@ bool VR_RenderSolidColorFrame(
+@@ -14477,2 +17216,19 @@ bool VR_RenderSolidColorFrame(
  
 +    if (XR_FAILED(result) &&
 +        poseTime != frameState.predictedDisplayTime)
@@ -34345,7 +34624,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (XR_FAILED(result))
-@@ -14506,3 +17155,6 @@ bool VR_RenderSolidColorFrame(
+@@ -14506,3 +17262,6 @@ bool VR_RenderSolidColorFrame(
      VR_UpdateControllerActions(
 -        frameState.predictedDisplayTime);
 +        poseTime);
@@ -34353,7 +34632,7 @@ index c9b1231..3857fef 100644
 +    const bool fixedScreen =
 +        VR_UpdateFixedScreen(flatContent, frameState);
  
-@@ -14588,4 +17240,25 @@ bool VR_RenderSolidColorFrame(
+@@ -14588,4 +17347,25 @@ bool VR_RenderSolidColorFrame(
  
 +    const std::uint64_t captureSerialBefore =
 +        g_vrUploadedStereoSerial;
@@ -34379,18 +34658,18 @@ index c9b1231..3857fef 100644
 +    }
 +
      std::array<XrView, kVrStereoEyeCount>
-@@ -14620,2 +17293,4 @@ bool VR_RenderSolidColorFrame(
+@@ -14620,2 +17400,4 @@ bool VR_RenderSolidColorFrame(
      {
 +        VR_StepHeadAnchor(flatContent, frameState);
 +
          VR_PublishHeadOrientation(
-@@ -14627,3 +17302,5 @@ bool VR_RenderSolidColorFrame(
+@@ -14627,3 +17409,5 @@ bool VR_RenderSolidColorFrame(
          VR_ProcessWeaponCalibrationRequest();
 +        VR_StepFloatingHud();
      }
 +    VR_StepHaptics();
  
-@@ -14648,8 +17325,18 @@ bool VR_RenderSolidColorFrame(
+@@ -14648,8 +17432,18 @@ bool VR_RenderSolidColorFrame(
              VR_OpenXrClockNanoseconds();
 +
 +        // Without the lead: the delay is measured from here.
@@ -34413,7 +34692,7 @@ index c9b1231..3857fef 100644
 +        darkSurround ? 0.0f : 0.08f,
 +        darkSurround ? 0.0f : 0.20f,
          1.0f,
-@@ -14657,3 +17344,11 @@ bool VR_RenderSolidColorFrame(
+@@ -14657,3 +17451,11 @@ bool VR_RenderSolidColorFrame(
  
 +    // A menu that the pause button opened within this frame has no picture yet.
 +    // What there is to show is still the game, placed like the game.
@@ -34425,7 +34704,7 @@ index c9b1231..3857fef 100644
 +        !fixedScreen &&
 +        !menuWithoutPicture &&
          Key_IsCatcherActive(
-@@ -14963,4 +17658,7 @@ bool VR_RenderSolidColorFrame(
+@@ -14963,4 +17765,7 @@ bool VR_RenderSolidColorFrame(
  
 +        // The fixed screen is drawn below, in the room instead of on the eye.
          ID3D11ShaderResourceView* capturedView =
@@ -34434,7 +34713,7 @@ index c9b1231..3857fef 100644
 +                ? nullptr
 +                : g_vrCapturedStereoView.Get();
  
-@@ -15035,4 +17733,7 @@ bool VR_RenderSolidColorFrame(
+@@ -15035,4 +17840,7 @@ bool VR_RenderSolidColorFrame(
  
 +            // The fixed scope is magnified by the plain copy alone.
              g_vrD3dContext->PSSetShader(
@@ -34443,7 +34722,7 @@ index c9b1231..3857fef 100644
 +                    ? g_vrSharpPixelShader.Get()
 +                    : g_vrBlitPixelShader.Get(),
                  nullptr,
-@@ -15131,2 +17832,41 @@ bool VR_RenderSolidColorFrame(
+@@ -15131,2 +17939,75 @@ bool VR_RenderSolidColorFrame(
  
 +        const float comfortRing =
 +            !fixedScreen && g_vrGuidedCamera &&
@@ -34476,20 +34755,54 @@ index c9b1231..3857fef 100644
 +                eyeSwapchain.width,
 +                eyeSwapchain.height);
 +        }
-+        else if (viewLevel < 1.0f || comfortRing > 0.0f)
++        const auto feedViewer = [&]() {
++            VR_FeedViewer(
++                eyeSwapchain.images[imageIndex].texture,
++                !fixedScreen && submissionViewsValid &&
++                        eyeIndex < submissionViews.size()
++                    ? submissionViews[eyeIndex]
++                    : g_vrViews[eyeIndex],
++                flatContent,
++                frameState.predictedDisplayTime);
++        };
++        bool viewerWaits = VR_GetImprovementSettings().viewerFeed &&
++            eyeIndex == VR_WeaponHand();
++        if (viewerWaits && viewLevel >= 1.0f)
++        {
++            // The ring is only for the one who wears the headset.
++            feedViewer();
++            viewerWaits = false;
++        }
++        if (!fixedScreen && (viewLevel < 1.0f || comfortRing > 0.0f))
 +        {
 +            VR_DrawViewVeil(
 +                g_vrViews[eyeIndex].fov,
 +                1.0f - viewLevel,
 +                comfortRing);
 +        }
++        if (viewerWaits)
++        {
++            feedViewer();
++        }
++        if (VR_GetImprovementSettings().viewerFeed && g_vrViewer.Recording() &&
++            VR_PrepareScreenResources())
++        {
++            g_vrD3dContext->OMSetRenderTargets(
++                1,
++                &renderTarget,
++                nullptr);
++            VR_SetFullEyeViewport(
++                eyeSwapchain.width,
++                eyeSwapchain.height);
++            VR_DrawRecordingLamp(g_vrViews[eyeIndex].fov);
++        }
 +
          g_vrD3dContext->Flush();
-@@ -15168,2 +17908,3 @@ bool VR_RenderSolidColorFrame(
+@@ -15168,2 +18049,3 @@ bool VR_RenderSolidColorFrame(
          else if (submissionViewsValid &&
 +                 !fixedScreen &&
                   eyeIndex < kVrStereoEyeCount)
-@@ -15909,2 +18650,402 @@ bool VR_IsCenteredMonoscopicMenuActive()
+@@ -15909,4 +18791,406 @@ bool VR_IsCenteredMonoscopicMenuActive()
  
 +bool VR_GetFlatVideoCanvas(
 +    const int displayWidth, const int displayHeight, float* const width,
@@ -34892,16 +35205,21 @@ index c9b1231..3857fef 100644
 +
 +
  void VR_RecordRenderFramePose(
-@@ -15920,2 +19061,3 @@ void VR_RecordRenderFramePose(
+-    const unsigned int renderFrameId)
++    const unsigned int renderFrameId,
++    const float (&leftEyeOrigin)[3],
++    const float (&leftEyeAxis)[3][3])
+ {
+@@ -15920,2 +19204,3 @@ void VR_RecordRenderFramePose(
      std::uint64_t recordedNanoseconds = 0u;
 +    XrTime displayTime = 0;
  
-@@ -15935,2 +19077,4 @@ void VR_RecordRenderFramePose(
+@@ -15935,2 +19220,4 @@ void VR_RecordRenderFramePose(
                  : VR_OpenXrClockNanoseconds();
 +        displayTime =
 +            g_vrPublishedRenderPoseDisplayTime;
      }
-@@ -15954,2 +19098,9 @@ void VR_RecordRenderFramePose(
+@@ -15954,2 +19241,9 @@ void VR_RecordRenderFramePose(
      }
 +    if (VR_GetImprovementSettings().betterScope)
 +    {
@@ -34911,11 +35229,20 @@ index c9b1231..3857fef 100644
 +        scope.magnification = g_vrMagnification;
 +    }
  
-@@ -15965,2 +19116,3 @@ void VR_RecordRenderFramePose(
+@@ -15965,2 +19259,3 @@ void VR_RecordRenderFramePose(
      entry.recordedNanoseconds = recordedNanoseconds;
 +    entry.displayTime = displayTime;
      entry.views = renderViews;
-@@ -16577,2 +19729,136 @@ bool VR_SupportGripUsesAutomaticProximity()
+@@ -15968,2 +19263,8 @@ void VR_RecordRenderFramePose(
+ 
++    const XrQuaternionf& head = renderViews[0].pose.orientation;
++    entry.bodyYaw = VrViewer::BodyYaw(
++        leftEyeAxis, {head.x, head.y, head.z, head.w});
++    std::memcpy(
++        entry.worldPosition, leftEyeOrigin, sizeof(entry.worldPosition));
++
+     g_vrRenderPoseHistoryWriteIndex =
+@@ -16577,2 +19878,136 @@ bool VR_SupportGripUsesAutomaticProximity()
  
 +// A magazine is carried upright in the fist: its top past the thumb, its front
 +// where the fingers point. Laid along the controller's grip, as it was before,
@@ -35052,7 +35379,7 @@ index c9b1231..3857fef 100644
 +}
 +
  void VR_UpdateManualMagazineReload(
-@@ -16584,3 +19870,7 @@ void VR_UpdateManualMagazineReload(
+@@ -16584,3 +20019,7 @@ void VR_UpdateManualMagazineReload(
      const float cameraOrigin[3],
 -    const float cameraAxis[3][3])
 +    const float cameraAxis[3][3],
@@ -35061,7 +35388,7 @@ index c9b1231..3857fef 100644
 +    const float magazineMiddle[3],
 +    const int gameTime)
  {
-@@ -16631,3 +19921,14 @@ void VR_UpdateManualMagazineReload(
+@@ -16631,3 +20070,14 @@ void VR_UpdateManualMagazineReload(
      bool logInserted = false;
 +    bool logHeldReload = false;
      bool applyInsertHaptic = false;
@@ -35076,7 +35403,7 @@ index c9b1231..3857fef 100644
 +    const std::uint32_t commitWindowMilliseconds =
 +        improvements.reloadAssist ? 1200u : 400u;
  
-@@ -16647,3 +19948,12 @@ void VR_UpdateManualMagazineReload(
+@@ -16647,3 +20097,12 @@ void VR_UpdateManualMagazineReload(
  
 -        if (weaponChanged)
 +        // A magazine left out before a checkpoint, a new level or a cinematic
@@ -35090,7 +35417,7 @@ index c9b1231..3857fef 100644
 +
 +        if (weaponChanged || resumedAfterGap)
          {
-@@ -16675,2 +19985,10 @@ void VR_UpdateManualMagazineReload(
+@@ -16675,2 +20134,10 @@ void VR_UpdateManualMagazineReload(
                  0u;
 +
 +            g_vrManualMagazineReload.hipGrab = {};
@@ -35101,12 +35428,12 @@ index c9b1231..3857fef 100644
 +            g_vrManualMagazineReload.ejectRequestedUntilMilliseconds =
 +                0u;
          }
-@@ -16695,3 +20013,3 @@ void VR_UpdateManualMagazineReload(
+@@ -16695,3 +20162,3 @@ void VR_UpdateManualMagazineReload(
  
 -        const bool ejectButtonPressedEdge =
 +        bool ejectButtonPressedEdge =
              ejectButtonHeld &&
-@@ -16699,2 +20017,15 @@ void VR_UpdateManualMagazineReload(
+@@ -16699,2 +20166,15 @@ void VR_UpdateManualMagazineReload(
  
 +        // With the bolt still to be pulled, the reload button lets it go.
 +        if (ejectButtonPressedEdge &&
@@ -35122,7 +35449,7 @@ index c9b1231..3857fef 100644
 +        }
 +
          const bool squeezePressedEdge =
-@@ -16718,3 +20049,10 @@ void VR_UpdateManualMagazineReload(
+@@ -16718,3 +20198,10 @@ void VR_UpdateManualMagazineReload(
  
 -        if (!canReload &&
 +        // The original puts the magazine back as soon as the weapon leaves
@@ -35134,7 +35461,7 @@ index c9b1231..3857fef 100644
 +
 +        if (!reloadStillWanted &&
              g_vrManualMagazineReload.stage !=
-@@ -16732,4 +20070,23 @@ void VR_UpdateManualMagazineReload(
+@@ -16732,4 +20219,23 @@ void VR_UpdateManualMagazineReload(
  
 +        // A press made while the weapon was still firing or rising used to be
 +        // lost. Remember it for half a second while the button stays down.
@@ -35159,12 +35486,12 @@ index c9b1231..3857fef 100644
 -            ejectButtonPressedEdge &&
 +            ejectRequested &&
              VR_GetConfiguratorSettings().reloadEjectMode ==
-@@ -16739,2 +20096,4 @@ void VR_UpdateManualMagazineReload(
+@@ -16739,2 +20245,4 @@ void VR_UpdateManualMagazineReload(
          {
 +            g_vrManualMagazineReload.ejectRequestedUntilMilliseconds = 0u;
 +
              g_vrManualMagazineReload.stage =
-@@ -16822,17 +20181,13 @@ void VR_UpdateManualMagazineReload(
+@@ -16822,17 +20330,13 @@ void VR_UpdateManualMagazineReload(
  
 -        const float beltMinimumUp =
 -            configurable.beltHeight - 14.0f;
@@ -35192,7 +35519,7 @@ index c9b1231..3857fef 100644
 +        const VrImprove::HipZone magazineHipZone =
 +            VR_MagazineHipZone(configurable);
  
-@@ -16840,14 +20195,49 @@ void VR_UpdateManualMagazineReload(
+@@ -16840,14 +20344,49 @@ void VR_UpdateManualMagazineReload(
              g_vrLeftControllerForegripPoseValid &&
 -            g_vrLeftControllerForegripPosition[0] >=
 -                -18.0f + configurable.beltForwardOffset &&
@@ -35254,18 +35581,18 @@ index c9b1231..3857fef 100644
 +            }
 +        }
  
-@@ -16940,4 +20330,3 @@ void VR_UpdateManualMagazineReload(
+@@ -16940,4 +20479,3 @@ void VR_UpdateManualMagazineReload(
              !ejectedByPull &&
 -            squeezePressedEdge &&
 -            offhandGripAtMagazineHip)
 +            offhandGrabbedMagazine)
          {
-@@ -16992,3 +20381,3 @@ void VR_UpdateManualMagazineReload(
+@@ -16992,3 +20530,3 @@ void VR_UpdateManualMagazineReload(
  
 -            const float distanceToMagazineWell =
 +            float distanceToMagazineWell =
                  std::sqrt(
-@@ -16998,2 +20387,34 @@ void VR_UpdateManualMagazineReload(
+@@ -16998,2 +20536,34 @@ void VR_UpdateManualMagazineReload(
  
 +            float palm[3] = {};
 +            float palmAxis[3][3] = {};
@@ -35300,7 +35627,7 @@ index c9b1231..3857fef 100644
 +            }
 +
              const float insertionRadius =
-@@ -17001,2 +20422,7 @@ void VR_UpdateManualMagazineReload(
+@@ -17001,2 +20571,7 @@ void VR_UpdateManualMagazineReload(
  
 +            applyWellHaptic =
 +                improvements.reloadAssist &&
@@ -35308,7 +35635,7 @@ index c9b1231..3857fef 100644
 +                distanceToMagazineWell <= insertionRadius;
 +
              g_vrManualMagazineReload.heldNearMagazineWell =
-@@ -17016,2 +20442,14 @@ void VR_UpdateManualMagazineReload(
+@@ -17016,2 +20591,14 @@ void VR_UpdateManualMagazineReload(
                          g_vrManualMagazineReload.heldAxis));
 +                if (carried)
 +                {
@@ -35323,7 +35650,7 @@ index c9b1231..3857fef 100644
 +                        g_vrManualMagazineReload.heldAxis);
 +                }
              }
-@@ -17037,5 +20475,12 @@ void VR_UpdateManualMagazineReload(
+@@ -17037,5 +20624,12 @@ void VR_UpdateManualMagazineReload(
  
 +                    g_vrManualMagazineReload.commitServed = false;
                      g_vrManualMagazineReload
@@ -35337,7 +35664,7 @@ index c9b1231..3857fef 100644
 +                            g_vrManualMagazineReload.spentGrip);
 +                    }
  
-@@ -17043,2 +20488,15 @@ void VR_UpdateManualMagazineReload(
+@@ -17043,2 +20637,15 @@ void VR_UpdateManualMagazineReload(
                      applyInsertHaptic = true;
 +                    if (weaponIndex < 256)
 +                    {
@@ -35353,19 +35680,19 @@ index c9b1231..3857fef 100644
 +                        g_vrGunplay.rack = {};
 +                    }
                  }
-@@ -17061,3 +20519,4 @@ void VR_UpdateManualMagazineReload(
+@@ -17061,3 +20668,4 @@ void VR_UpdateManualMagazineReload(
                          g_vrManualMagazineReload.ejectedOrigin,
 -                        leftGripWorld,
 +                        carried ? g_vrManualMagazineReload.heldOrigin
 +                                : leftGripWorld,
                          sizeof(
-@@ -17068,3 +20527,4 @@ void VR_UpdateManualMagazineReload(
+@@ -17068,3 +20676,4 @@ void VR_UpdateManualMagazineReload(
                          g_vrManualMagazineReload.ejectedAxis,
 -                        leftGripWorldAxis,
 +                        carried ? g_vrManualMagazineReload.heldAxis
 +                                : leftGripWorldAxis,
                          sizeof(
-@@ -17087,2 +20547,46 @@ void VR_UpdateManualMagazineReload(
+@@ -17087,2 +20696,46 @@ void VR_UpdateManualMagazineReload(
  
 +        if (g_vrManualMagazineReload.spentGrip.active &&
 +            g_vrLeftControllerForegripPoseValid &&
@@ -35412,14 +35739,14 @@ index c9b1231..3857fef 100644
 +        }
 +
          if (g_vrManualMagazineReload.stage !=
-@@ -17093,2 +20597,6 @@ void VR_UpdateManualMagazineReload(
+@@ -17093,2 +20746,6 @@ void VR_UpdateManualMagazineReload(
          }
 +        if (logEjected)
 +        {
 +            g_vrGunplay.emptied = clipEmpty;
 +        }
      }
-@@ -17103,3 +20611,10 @@ void VR_UpdateManualMagazineReload(
+@@ -17103,3 +20760,10 @@ void VR_UpdateManualMagazineReload(
              weaponIndex);
 -        if (ejectedByPull)
 +        if (improvements.feedback)
@@ -35431,7 +35758,7 @@ index c9b1231..3857fef 100644
 +        }
 +        else if (ejectedByPull)
          {
-@@ -17121,3 +20636,10 @@ void VR_UpdateManualMagazineReload(
+@@ -17121,3 +20785,10 @@ void VR_UpdateManualMagazineReload(
                  VR_GetConfiguratorSettings().measurementUnits));
 -        VR_ApplyOffhandControllerHaptic(0.20f, 0.030f);
 +        if (improvements.feedback)
@@ -35443,7 +35770,7 @@ index c9b1231..3857fef 100644
 +            VR_ApplyOffhandControllerHaptic(0.20f, 0.030f);
 +        }
      }
-@@ -17139,2 +20661,51 @@ void VR_UpdateManualMagazineReload(
+@@ -17139,2 +20810,51 @@ void VR_UpdateManualMagazineReload(
              weaponIndex);
 +        if (improvements.feedback)
 +        {
@@ -35495,7 +35822,7 @@ index c9b1231..3857fef 100644
 +            VR_ApplyOffhandControllerHaptic(0.20f, 0.025f);
 +        }
      }
-@@ -17158,3 +20729,7 @@ void VR_UpdateManualMagazineReload(
+@@ -17158,3 +20878,7 @@ void VR_UpdateManualMagazineReload(
  
 -    if (applyInsertHaptic)
 +    if (applyInsertHaptic && improvements.feedback)
@@ -35504,7 +35831,7 @@ index c9b1231..3857fef 100644
 +    }
 +    else if (applyInsertHaptic)
      {
-@@ -17167,2 +20742,19 @@ void VR_UpdateManualMagazineReload(
+@@ -17167,2 +20891,19 @@ void VR_UpdateManualMagazineReload(
  
 +unsigned int VR_GetDroppedMagazine(float start[3], float* const secondsAgo)
 +{
@@ -35524,7 +35851,7 @@ index c9b1231..3857fef 100644
 +}
 +
  bool VR_GetManualMagazineReloadRenderState(
-@@ -17283,4 +20875,720 @@ bool VR_GetManualMagazineReloadRenderState(
+@@ -17283,4 +21024,720 @@ bool VR_GetManualMagazineReloadRenderState(
  
 -bool VR_ManualMagazineReloadSuppressesAutomaticReload(
 -    const int weaponIndex)
@@ -36247,7 +36574,7 @@ index c9b1231..3857fef 100644
 +// its bolt still has to be pulled.
 +bool VR_IsManualMagazineOut()
  {
-@@ -17289,2 +21597,41 @@ bool VR_ManualMagazineReloadSuppressesAutomaticReload(
+@@ -17289,2 +21746,41 @@ bool VR_ManualMagazineReloadSuppressesAutomaticReload(
  
 +    return
 +        g_vrManualMagazineReload.enabled &&
@@ -36289,7 +36616,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      return
-@@ -17297,2 +21644,46 @@ bool VR_ManualMagazineReloadSuppressesAutomaticReload(
+@@ -17297,2 +21793,46 @@ bool VR_ManualMagazineReloadSuppressesAutomaticReload(
  
 +void VR_CompleteManualMagazineReloadCommit(
 +    const int weaponIndex)
@@ -36336,7 +36663,7 @@ index c9b1231..3857fef 100644
 +
 +
  bool VR_IsManualMagazineReloadCommitActive(
-@@ -17494,2 +21885,19 @@ static bool VR_ManualMagazineOwnsOrClaimsLeftGripLocked(
+@@ -17494,2 +22034,19 @@ static bool VR_ManualMagazineOwnsOrClaimsLeftGripLocked(
  
 +    if (g_vrGunplay.shells.Carried() || g_vrGunplay.rack.held)
 +    {
@@ -36356,7 +36683,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      if (!g_vrManualMagazineReload.enabled ||
-@@ -17676,5 +22084,6 @@ bool VR_UpdateManualGrenadeInput(
+@@ -17676,5 +22233,6 @@ bool VR_UpdateManualGrenadeInput(
                  // whereas V53 placed the grenade at grip/pose.  Use the same
 -                // palm pose for both objects and move the grenade center a
 -                // small distance into the left palm so it no longer hovers
@@ -36366,14 +36693,14 @@ index c9b1231..3857fef 100644
 +                // grenade goes the other way: in front of the palm, where the
 +                // closed fingers are.
                  if (g_vrLeftControllerPalmPoseValid)
-@@ -17727,3 +22136,5 @@ bool VR_UpdateManualGrenadeInput(
+@@ -17727,3 +22285,5 @@ bool VR_UpdateManualGrenadeInput(
  
 -                    constexpr float grenadePalmInset = 0.60f;
 +                    constexpr float toFingers = 1.6f;
 +                    constexpr float outOfPalm = 1.5f;
 +                    constexpr float toThumb = 0.3f;
  
-@@ -17734,4 +22145,5 @@ bool VR_UpdateManualGrenadeInput(
+@@ -17734,4 +22294,5 @@ bool VR_UpdateManualGrenadeInput(
                          currentOrigin[worldComponent] +=
 -                            currentAxis[1][worldComponent] *
 -                            grenadePalmInset;
@@ -36381,7 +36708,7 @@ index c9b1231..3857fef 100644
 +                            currentAxis[1][worldComponent] * outOfPalm +
 +                            currentAxis[2][worldComponent] * toThumb;
                      }
-@@ -18022,3 +22434,10 @@ bool VR_UpdateManualGrenadeInput(
+@@ -18022,3 +22583,10 @@ bool VR_UpdateManualGrenadeInput(
                  : "grip/pose fallback");
 -        VR_ApplyOffhandControllerHaptic(0.22f, 0.030f);
 +        if (VR_FeedbackEnabled())
@@ -36393,11 +36720,11 @@ index c9b1231..3857fef 100644
 +            VR_ApplyOffhandControllerHaptic(0.22f, 0.030f);
 +        }
      }
-@@ -18027,2 +22446,3 @@ bool VR_UpdateManualGrenadeInput(
+@@ -18027,2 +22595,3 @@ bool VR_UpdateManualGrenadeInput(
      {
 +        VR_FeelTouch(VrHaptics::Touch::DryFire, 0.0f, 0.8f);
          Com_Printf(
-@@ -18060,3 +22480,13 @@ bool VR_UpdateManualGrenadeInput(
+@@ -18060,3 +22629,13 @@ bool VR_UpdateManualGrenadeInput(
              loggedVelocitySampleAgeMilliseconds);
 -        VR_ApplyOffhandControllerHaptic(0.16f, 0.020f);
 +        if (VR_FeedbackEnabled())
@@ -36412,7 +36739,7 @@ index c9b1231..3857fef 100644
 +            VR_ApplyOffhandControllerHaptic(0.16f, 0.020f);
 +        }
      }
-@@ -18971,2 +23401,49 @@ bool VR_ApplyRightControllerToWeaponPlacement(
+@@ -18971,2 +23550,49 @@ bool VR_ApplyRightControllerToWeaponPlacement(
      }
 +
 +    const float weaponRecoil =
@@ -36462,7 +36789,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      float calibrationCameraLocal[3] = {};
-@@ -19154,7 +23631,19 @@ void VR_SetRightControllerWeaponMuzzleBlocked(
+@@ -19154,7 +23780,19 @@ void VR_SetRightControllerWeaponMuzzleBlocked(
  {
 -    std::lock_guard<std::mutex> lock(
 -        g_vrWeaponControllerPoseMutex);
@@ -36486,14 +36813,14 @@ index c9b1231..3857fef 100644
 +        VR_FeelTouch(VrHaptics::Touch::Bump, 1.0f, 0.0f);
 +    }
  }
-@@ -19207,3 +23696,5 @@ bool VR_GetRightControllerWeaponMuzzleWorld(
+@@ -19207,3 +23845,5 @@ bool VR_GetRightControllerWeaponMuzzleWorld(
  
 -bool VR_ApplyControllerRoleHaptic(
 +// Hands one vibration to the runtime; it replaces the last one of that hand.
 +// An amplitude of zero stops it.
 +bool VR_SendControllerHaptic(
      const bool weaponHand,
-@@ -19225,4 +23716,7 @@ bool VR_ApplyControllerRoleHaptic(
+@@ -19225,4 +23865,7 @@ bool VR_ApplyControllerRoleHaptic(
  
 -    if (clampedAmplitude <= 0.0f ||
 -        durationSeconds <= 0.0f)
@@ -36503,13 +36830,13 @@ index c9b1231..3857fef 100644
 +        (clampedAmplitude <= 0.0f ||
 +         durationSeconds <= 0.0f))
      {
-@@ -19243,3 +23737,4 @@ bool VR_ApplyControllerRoleHaptic(
+@@ -19243,3 +23886,4 @@ bool VR_ApplyControllerRoleHaptic(
  
 -        if (g_vrOpenVrSystem == nullptr ||
 +        if (stop ||
 +            g_vrOpenVrSystem == nullptr ||
              !hand.stateValid ||
-@@ -19287,2 +23782,7 @@ bool VR_ApplyControllerRoleHaptic(
+@@ -19287,2 +23931,7 @@ bool VR_ApplyControllerRoleHaptic(
  
 +    if (stop)
 +    {
@@ -36517,7 +36844,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      XrHapticVibration vibration{
-@@ -19347,2 +23847,173 @@ bool VR_ApplyControllerRoleHaptic(
+@@ -19347,2 +23996,173 @@ bool VR_ApplyControllerRoleHaptic(
  
 +double VR_HapticSeconds()
 +{
@@ -36691,11 +37018,11 @@ index c9b1231..3857fef 100644
 +}
 +
  bool VR_ApplyRightControllerWeaponHaptic(
-@@ -19449,2 +24120,3 @@ bool VR_GetBasicGameplayButtons(
+@@ -19449,2 +24269,3 @@ bool VR_GetBasicGameplayButtons(
              manualReloadActive &&
 +            !g_vrManualMagazineReload.commitServed &&
              g_vrManualMagazineReload
-@@ -19458,2 +24130,10 @@ bool VR_GetBasicGameplayButtons(
+@@ -19458,2 +24279,10 @@ bool VR_GetBasicGameplayButtons(
          // Supported magazines emit BUTTON_RELOAD only after insertion.
 +        // A shotgun fed by hand keeps the stock reload on a long press.
 +        const bool shellsByHand =
@@ -36706,7 +37033,7 @@ index c9b1231..3857fef 100644
 +                ? VR_GetImprovementSettings().reloadHoldMilliseconds
 +                : 700u;
          *reloadHeld =
-@@ -19461,3 +24141,6 @@ bool VR_GetBasicGameplayButtons(
+@@ -19461,3 +24290,6 @@ bool VR_GetBasicGameplayButtons(
                  ? manualCommitActive
 -                : rawReloadButtonHeld;
 +                : (rawReloadButtonHeld &&
@@ -36714,7 +37041,7 @@ index c9b1231..3857fef 100644
 +                    (g_vrGunplay.buttonWasHeld &&
 +                     nowMilliseconds - g_vrGunplay.buttonAt >= longPress)));
      }
-@@ -20419,4 +25102,6 @@ bool VR_GetRightControllerWeaponCommand(
+@@ -20419,4 +25251,6 @@ bool VR_GetRightControllerWeaponCommand(
              g_vrManualMagazineReload.supported &&
 -            g_vrManualMagazineReload.stage !=
 -                VrManualMagazineReloadStage::Ready;
@@ -36723,7 +37050,7 @@ index c9b1231..3857fef 100644
 +             VR_IsUnchamberedLocked(
 +                 g_vrManualMagazineReload.weaponIndex));
  
-@@ -20598,2 +25283,129 @@ bool VR_RecenterHeadPose()
+@@ -20598,2 +25432,129 @@ bool VR_RecenterHeadPose()
  
 +void VR_NotePlayerTurn(const float yawDegrees)
 +{
@@ -36853,7 +37180,7 @@ index c9b1231..3857fef 100644
 +}
 +
  bool VR_RecenterAtFirstGameplayCamera()
-@@ -20872,5 +25684,38 @@ bool VR_GetActiveHudLayout(VrHud::Layout* const layout)
+@@ -20872,5 +25833,38 @@ bool VR_GetActiveHudLayout(VrHud::Layout* const layout)
      }
 +    if (g_vrSceneOnScreen.load())
 +    {
@@ -36892,7 +37219,7 @@ index c9b1231..3857fef 100644
 +        }
 +    }
      return true;
-@@ -21424,4 +26269,9 @@ bool VR_ApplyHeadPosition(
+@@ -21424,4 +26418,9 @@ bool VR_ApplyHeadPosition(
  
 +    // A script places the eyes itself: inside a car there is no room for the
 +    // extra height that a tall player chose for walking.
@@ -36903,11 +37230,11 @@ index c9b1231..3857fef 100644
 +             ? 1.0f - g_vrGuidedBlend
 +             : 1.0f);
  
-@@ -22565,2 +27415,3 @@ bool VR_Init()
+@@ -22565,2 +27564,3 @@ bool VR_Init()
      g_vrCapturedRenderPoseNanoseconds = 0u;
 +    g_vrCapturedRenderPoseDisplayTime = 0;
      g_vrCapturedStereoMetadata = {};
-@@ -22568,2 +27419,11 @@ bool VR_Init()
+@@ -22568,2 +27568,11 @@ bool VR_Init()
  
 +    g_vrSteadyClock = {};
 +    g_vrSteadyFrameStep = 0;
@@ -36919,11 +37246,11 @@ index c9b1231..3857fef 100644
 +    VR_GetImprovementSettings();
 +
      {
-@@ -22575,2 +27435,3 @@ bool VR_Init()
+@@ -22575,2 +27584,3 @@ bool VR_Init()
          g_vrPublishedRenderPoseNanoseconds = 0u;
 +        g_vrPublishedRenderPoseDisplayTime = 0;
      }
-@@ -23684,2 +28545,20 @@ bool VR_UpdateOpenVrControllerActions()
+@@ -23684,2 +28694,20 @@ bool VR_UpdateOpenVrControllerActions()
  
 +        if (handIndex < g_vrHandTouch.size())
 +        {
@@ -36944,23 +37271,23 @@ index c9b1231..3857fef 100644
 +        }
 +
          const bool deviceIndexValid =
-@@ -24263,2 +29142,4 @@ void VR_FrameOpenVr()
+@@ -24263,2 +29291,4 @@ void VR_FrameOpenVr()
  
 +    VR_StepHaptics();
 +
      if (submittedBothEyes &&
-@@ -24319,2 +29200,3 @@ void VR_Frame()
+@@ -24319,2 +29349,3 @@ void VR_Frame()
      VR_PollEvents();
 +    VR_UpdateSceneOnScreen();
  
-@@ -24384,2 +29266,6 @@ void VR_Frame()
+@@ -24384,2 +29415,6 @@ void VR_Frame()
  
 +    VrImprove::SteadyClockDisplayFrame(
 +        g_vrSteadyClock,
 +        frameState.predictedDisplayTime);
 +
      const auto vrPerfWaitEnd =
-@@ -24956,2 +29842,37 @@ void VR_Frame()
+@@ -24956,2 +29991,37 @@ void VR_Frame()
  
 +        if (VR_GetImprovementSettings().enabled)
 +        {
@@ -36998,7 +37325,7 @@ index c9b1231..3857fef 100644
 +        }
 +
          vrPerfSampleCount = 0u;
-@@ -25165,3 +30086,11 @@ void VR_Shutdown()
+@@ -25165,3 +30235,11 @@ void VR_Shutdown()
      g_vrBlitPixelShader.Reset();
 +    g_vrSharpPixelShader.Reset();
      g_vrBlitVertexShader.Reset();
@@ -37010,7 +37337,11 @@ index c9b1231..3857fef 100644
 +    g_vrViewFade = {};
 +    g_vrPreviousPresentationTime = 0;
      g_vrLoggedFirstPhysicalScopeDraw = false;
-@@ -25225,2 +30154,240 @@ bool VR_IsInitialized()
+@@ -25208,2 +30286,3 @@ void VR_Shutdown()
+ 
++    g_vrViewer.Close();
+     g_vrD3dContext.Reset();
+@@ -25225,2 +30304,240 @@ bool VR_IsInitialized()
  
 +static bool VR_IsAimCommand(const char* const command)
 +{
@@ -37251,7 +37582,7 @@ index c9b1231..3857fef 100644
 +}
 +
  int VR_GetPromptBindingLabels(
-@@ -25242,4 +30409,17 @@ int VR_GetPromptBindingLabels(
+@@ -25242,4 +30559,17 @@ int VR_GetPromptBindingLabels(
  
 -    const VrInput::ActionDefinition* const action =
 -        VrPrompts::FindPromptAction(command);
@@ -37271,12 +37602,12 @@ index c9b1231..3857fef 100644
 +        action = VrPrompts::FindPromptAction(command);
 +    }
      if (action == nullptr)
-@@ -25264,3 +30444,3 @@ int VR_GetPromptBindingLabels(
+@@ -25264,3 +30594,3 @@ int VR_GetPromptBindingLabels(
  
 -    const VrPrompts::BindingLabels labels =
 +    VrPrompts::BindingLabels labels =
          VrPrompts::BuildBindingLabels(
-@@ -25271,2 +30451,21 @@ int VR_GetPromptBindingLabels(
+@@ -25271,2 +30601,21 @@ int VR_GetPromptBindingLabels(
  
 +    if (spanish)
 +    {
@@ -37298,7 +37629,7 @@ index c9b1231..3857fef 100644
 +    }
 +
      for (std::size_t index = 0u; index < labels.count; ++index)
-@@ -25363,2 +30562,68 @@ void VR_SetFixedScopedTurretZoomFov(
+@@ -25363,2 +30712,68 @@ void VR_SetFixedScopedTurretZoomFov(
  
 +bool VR_BetterScopeEnabled()
 +{
@@ -37367,7 +37698,7 @@ index c9b1231..3857fef 100644
 +}
 +
  void VR_SetPhysicalSniperScopeState(
-@@ -25368,2 +30633,74 @@ void VR_SetPhysicalSniperScopeState(
+@@ -25368,2 +30783,74 @@ void VR_SetPhysicalSniperScopeState(
  {
 +    if (VR_GetImprovementSettings().betterScope)
 +    {
@@ -37442,12 +37773,12 @@ index c9b1231..3857fef 100644
 +    }
 +
      std::lock_guard<std::mutex> lock(
-@@ -25627,3 +30964,3 @@ bool VR_GetPhysicalSniperScopeRenderView(
+@@ -25627,3 +31114,3 @@ bool VR_GetPhysicalSniperScopeRenderView(
  
 -    const float squareScopeTanHalfFov =
 +    float squareScopeTanHalfFov =
          std::tan(
-@@ -25633,2 +30970,8 @@ bool VR_GetPhysicalSniperScopeRenderView(
+@@ -25633,2 +31120,8 @@ bool VR_GetPhysicalSniperScopeRenderView(
          0.75f;
 +    if (!fixedScopedTurretActive &&
 +        VR_GetImprovementSettings().betterScope)
@@ -37456,12 +37787,12 @@ index c9b1231..3857fef 100644
 +        squareScopeTanHalfFov = g_vrOptic.tangent;
 +    }
  
-@@ -25793,2 +31136,4 @@ void VR_PublishPhysicalSniperScopePoseWorld(
+@@ -25793,2 +31286,4 @@ void VR_PublishPhysicalSniperScopePoseWorld(
  
 +    const float halfIpd = VR_HalfIpd();
 +
      std::lock_guard<std::mutex> lock(
-@@ -25825,2 +31170,8 @@ void VR_PublishPhysicalSniperScopePoseWorld(
+@@ -25825,2 +31320,8 @@ void VR_PublishPhysicalSniperScopePoseWorld(
  
 +    const float eyes[2][3] = {
 +        {0.0f, halfIpd, 0.0f}, {0.0f, -halfIpd, 0.0f}};
@@ -37471,7 +37802,7 @@ index c9b1231..3857fef 100644
 +
      g_vrPhysicalSniperScopeLensRadiusValid =
 diff --git a/src/vr/vr_openxr.h b/src/vr/vr_openxr.h
-index a4ffd0b..ece9fd1 100644
+index a4ffd0b..0235724 100644
 --- a/src/vr/vr_openxr.h
 +++ b/src/vr/vr_openxr.h
 @@ -6,2 +6,10 @@
@@ -37605,7 +37936,14 @@ index a4ffd0b..ece9fd1 100644
 +void VR_NameInSentence(
 +    const char* name, bool spanish, char* result, int size);
  
-@@ -102,2 +221,30 @@ bool VR_GetPhysicalSniperScopeAimWorld(
+@@ -42,3 +161,5 @@ int VR_GetPromptBindingLabels(
+ void VR_RecordRenderFramePose(
+-    unsigned int renderFrameId);
++    unsigned int renderFrameId,
++    const float (&leftEyeOrigin)[3],
++    const float (&leftEyeAxis)[3][3]);
+ 
+@@ -102,2 +223,30 @@ bool VR_GetPhysicalSniperScopeAimWorld(
  
 +// KISAK_VR_DESKTOP_WINDOW
 +// The desktop shows one eye in a window of its own; the picture of both eyes
@@ -37636,7 +37974,7 @@ index a4ffd0b..ece9fd1 100644
 +    unsigned int eye, int width, int height, int area[4]);
 +
  // KISAK_VR_DEDICATED_SCOPE_CAMERA_V2
-@@ -386,3 +533,18 @@ void VR_UpdateManualMagazineReload(
+@@ -386,3 +535,18 @@ void VR_UpdateManualMagazineReload(
      const float cameraOrigin[3],
 -    const float cameraAxis[3][3]);
 +    const float cameraAxis[3][3],
@@ -37656,7 +37994,7 @@ index a4ffd0b..ece9fd1 100644
 +// every one of them; zero means that they should just vanish as before.
 +unsigned int VR_GetDroppedMagazine(float start[3], float* secondsAgo);
  
-@@ -404,2 +566,163 @@ bool VR_GetManualMagazineReloadRenderState(
+@@ -404,2 +568,163 @@ bool VR_GetManualMagazineReloadRenderState(
  // canned hand animation.
 +bool VR_IsManualMagazineOut();
 +bool VR_IsGrenadeFuseHeld();
@@ -37820,7 +38158,7 @@ index a4ffd0b..ece9fd1 100644
 +bool VR_IsQuickDraw();
 +
  bool VR_ManualMagazineReloadSuppressesAutomaticReload(
-@@ -494,2 +817,33 @@ bool VR_ApplyOffhandControllerHaptic(
+@@ -494,2 +819,33 @@ bool VR_ApplyOffhandControllerHaptic(
  
 +// What the hands feel. The patterns, the game's rumble curves and the mixing
 +// are in vr/vr_haptics.h; cgame/cg_rumble.cpp decides when. Main thread only,
@@ -47162,6 +47500,335 @@ index 0000000..4421f63
 +)";
 +
 +} // namespace kisak::vr::sharp_picture
+diff --git a/src/vr/vr_viewer_feed.h b/src/vr/vr_viewer_feed.h
+new file mode 100644
+index 0000000..e53d493
+--- /dev/null
++++ b/src/vr/vr_viewer_feed.h
+@@ -0,0 +1,214 @@
++#pragma once
++
++// KISAK_VR_VIEWER_FEED
++//
++// Hands the finished picture of one eye to another program on this computer,
++// with the loading rooms, the cabin and the menus, so it can be recorded with
++// a calmer camera than a head. The pictures stay on the graphics card. Nothing
++// is copied while nobody asks for them, and the game never waits: a texture
++// that is being read is left for the next picture.
++
++#include "vr/vr_viewer_feed_layout.h"
++
++#include <Windows.h>
++#include <d3d11.h>
++#include <dxgi.h>
++#include <wrl/client.h>
++
++namespace kisak::vr::viewer_feed
++{
++class Sender
++{
++public:
++    bool Open(ID3D11Device* const device)
++    {
++        if (block_ != nullptr)
++            return true;
++        if (attempted_ || device == nullptr)
++            return false;
++        attempted_ = true;
++
++        Microsoft::WRL::ComPtr<IDXGIDevice> graphics;
++        Microsoft::WRL::ComPtr<IDXGIAdapter> card;
++        DXGI_ADAPTER_DESC about = {};
++        if (FAILED(device->QueryInterface(
++                __uuidof(IDXGIDevice),
++                reinterpret_cast<void**>(graphics.GetAddressOf()))) ||
++            FAILED(graphics->GetAdapter(card.GetAddressOf())) ||
++            FAILED(card->GetDesc(&about)))
++        {
++            return false;
++        }
++        memory_ = CreateFileMappingA(
++            INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0,
++            static_cast<DWORD>(sizeof(Block)), kMemoryName);
++        if (memory_ == nullptr)
++            return false;
++        block_ = static_cast<Block*>(MapViewOfFile(
++            memory_, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(Block)));
++        if (block_ == nullptr)
++        {
++            CloseHandle(memory_);
++            memory_ = nullptr;
++            return false;
++        }
++        *block_ = {};
++        block_->version = kVersion;
++        block_->bytes = static_cast<std::uint32_t>(sizeof(Block));
++        block_->process = GetCurrentProcessId();
++        block_->cardLow = about.AdapterLuid.LowPart;
++        block_->cardHigh = about.AdapterLuid.HighPart;
++        MemoryBarrier();
++        block_->magic = kMagic;
++        return true;
++    }
++
++    // Whether somebody has asked for pictures within the last moments.
++    bool Wanted() const
++    {
++        LARGE_INTEGER now = {};
++        return block_ != nullptr && QueryPerformanceCounter(&now) &&
++            Read(&block_->wantedUntil) >= now.QuadPart;
++    }
++
++    bool Recording() const { return Wanted() && block_->recording != 0u; }
++
++    // Returns false when the textures could not be made.
++    bool Send(
++        ID3D11Device* const device, ID3D11DeviceContext* const context,
++        ID3D11Texture2D* const eye, Picture about)
++    {
++        if (!Wanted() || eye == nullptr)
++            return true;
++        D3D11_TEXTURE2D_DESC shape = {};
++        eye->GetDesc(&shape);
++        if (block_->set == 0u || shape.Width != block_->width ||
++            shape.Height != block_->height)
++        {
++            if (failed_ || !Make(device, shape))
++            {
++                failed_ = true;
++                return false;
++            }
++        }
++        for (std::uint32_t step = 1u; step <= kSlots; ++step)
++        {
++            const std::uint32_t place = (last_ + step) % kSlots;
++            const HRESULT hr = keys_[place]->AcquireSync(0u, 0u);
++            if (hr == static_cast<HRESULT>(WAIT_ABANDONED))
++            {
++                // The other program ended while it was reading.
++                keys_[place]->ReleaseSync(0u);
++                Drop();
++                return true;
++            }
++            if (hr != S_OK)
++                continue;
++            context->CopySubresourceRegion(
++                textures_[place].Get(), 0u, 0u, 0u, 0u, eye, 0u, nullptr);
++            LARGE_INTEGER now = {};
++            QueryPerformanceCounter(&now);
++            about.number = ++number_;
++            about.handedOver = now.QuadPart;
++            block_->picture[place] = about;
++            keys_[place]->ReleaseSync(0u);
++            last_ = place;
++            InterlockedExchange64(
++                reinterpret_cast<volatile LONG64*>(&block_->newest),
++                static_cast<LONG64>(number_ * 8u + place));
++            return true;
++        }
++        return true;
++    }
++
++    void Close()
++    {
++        if (block_ != nullptr)
++        {
++            Drop();
++            block_->magic = 0u;
++            UnmapViewOfFile(block_);
++            block_ = nullptr;
++        }
++        if (memory_ != nullptr)
++        {
++            CloseHandle(memory_);
++            memory_ = nullptr;
++        }
++        attempted_ = false;
++        failed_ = false;
++    }
++
++private:
++    static std::int64_t Read(const std::int64_t* const value)
++    {
++        return InterlockedCompareExchange64(
++            reinterpret_cast<volatile LONG64*>(
++                const_cast<std::int64_t*>(value)),
++            0, 0);
++    }
++
++    void Drop()
++    {
++        block_->set = 0u;
++        for (std::uint32_t place = 0u; place < kSlots; ++place)
++        {
++            keys_[place].Reset();
++            textures_[place].Reset();
++            block_->texture[place] = 0u;
++        }
++    }
++
++    bool Make(ID3D11Device* const device, const D3D11_TEXTURE2D_DESC& eye)
++    {
++        Drop();
++        const bool blueFirst = eye.Format == DXGI_FORMAT_B8G8R8A8_UNORM ||
++            eye.Format == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB ||
++            eye.Format == DXGI_FORMAT_B8G8R8A8_TYPELESS;
++        D3D11_TEXTURE2D_DESC shape = {};
++        shape.Width = eye.Width;
++        shape.Height = eye.Height;
++        shape.MipLevels = 1u;
++        shape.ArraySize = 1u;
++        shape.Format = blueFirst ? DXGI_FORMAT_B8G8R8A8_UNORM
++                                 : DXGI_FORMAT_R8G8B8A8_UNORM;
++        shape.SampleDesc.Count = 1u;
++        shape.Usage = D3D11_USAGE_DEFAULT;
++        shape.BindFlags =
++            D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET;
++        shape.MiscFlags = D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX;
++        for (std::uint32_t place = 0u; place < kSlots; ++place)
++        {
++            Microsoft::WRL::ComPtr<IDXGIResource> shared;
++            HANDLE handle = nullptr;
++            if (FAILED(device->CreateTexture2D(
++                    &shape, nullptr, textures_[place].GetAddressOf())) ||
++                FAILED(textures_[place].As(&keys_[place])) ||
++                FAILED(textures_[place].As(&shared)) ||
++                FAILED(shared->GetSharedHandle(&handle)))
++            {
++                Drop();
++                return false;
++            }
++            block_->texture[place] = static_cast<std::uint64_t>(
++                reinterpret_cast<std::uintptr_t>(handle));
++        }
++        block_->width = shape.Width;
++        block_->height = shape.Height;
++        block_->format = static_cast<std::uint32_t>(shape.Format);
++        MemoryBarrier();
++        block_->set = ++sets_;
++        return true;
++    }
++
++    HANDLE memory_ = nullptr;
++    Block* block_ = nullptr;
++    Microsoft::WRL::ComPtr<ID3D11Texture2D> textures_[kSlots];
++    Microsoft::WRL::ComPtr<IDXGIKeyedMutex> keys_[kSlots];
++    std::uint64_t number_ = 0u;
++    std::uint32_t last_ = 0u;
++    std::uint32_t sets_ = 0u;
++    bool attempted_ = false;
++    bool failed_ = false;
++};
++} // namespace kisak::vr::viewer_feed
+diff --git a/src/vr/vr_viewer_feed_layout.h b/src/vr/vr_viewer_feed_layout.h
+new file mode 100644
+index 0000000..4addb28
+--- /dev/null
++++ b/src/vr/vr_viewer_feed_layout.h
+@@ -0,0 +1,84 @@
++#pragma once
++
++// KISAK_VR_VIEWER_FEED
++//
++// What the game writes for a program that watches or records it: which picture
++// is the newest, where the eye was and what was going on. Only plain numbers,
++// so a 64-bit program reads the same bytes as the 32-bit game.
++
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++
++namespace kisak::vr::viewer_feed
++{
++inline constexpr char kMemoryName[] = "Local\\KisakCodVrViewerFeed";
++inline constexpr std::uint32_t kMagic = 0x46565643u;
++inline constexpr std::uint32_t kVersion = 2u;
++inline constexpr std::uint32_t kSlots = 4u;
++
++// Belongs to whoever holds the texture of the same place.
++struct Picture
++{
++    std::uint64_t number;      // counts from 1
++    std::int64_t handedOver;   // QueryPerformanceCounter
++    std::int64_t shownAt;      // nanoseconds, on the clock of the headset
++    std::uint64_t gamePicture; // changes when the game has drawn a new one
++    float orientation[4];      // of the eye, x y z w; y is up, -z is ahead
++    float position[3];         // metres
++    float tangents[4];         // left, right, down, up
++    std::uint32_t content;     // 0 game, 1 menu, 2 dialog, 3 pause, 4 and 5 film
++    std::uint32_t connection;  // 3 while a mission loads, 4 while it runs
++    char map[28];
++    float bodyYaw;             // degrees to the left; the head is not in it,
++                               // so it jumps when the stick turns the player
++    float worldPosition[3];    // of the eye, in units of the game (inches)
++};
++
++// Which way the body looks, from the view of the game (ahead, left and up in
++// the world) and the head that is in it (x y z w; y is up, -z is ahead).
++inline float BodyYaw(const float (&view)[3][3], const float (&head)[4])
++{
++    const float x = head[0];
++    const float y = head[1];
++    const float z = head[2];
++    const float w = head[3];
++    // What is ahead of the body, as the head sees it.
++    const float ahead = 1.0f - 2.0f * (x * x + y * y);
++    const float left = 2.0f * (x * z - w * y);
++    const float up = -2.0f * (y * z + w * x);
++    return std::atan2(
++        ahead * view[0][1] + left * view[1][1] + up * view[2][1],
++        ahead * view[0][0] + left * view[1][0] + up * view[2][0]) *
++        57.2957795f;
++}
++
++struct Block
++{
++    std::uint32_t magic;
++    std::uint32_t version;
++    std::uint32_t bytes;
++    std::uint32_t process;   // id of the game
++    std::uint32_t cardLow;   // LUID of the graphics card
++    std::int32_t cardHigh;
++    std::uint32_t width;
++    std::uint32_t height;
++    std::uint32_t format;    // DXGI_FORMAT
++    std::uint32_t set;       // grows when the textures are made again; 0: none
++    std::uint64_t texture[kSlots]; // for ID3D11Device::OpenSharedResource
++    std::int64_t newest;     // number of the picture times 8, plus its place
++
++    // The other program writes these three.
++    std::int64_t wantedUntil; // QueryPerformanceCounter
++    std::uint32_t recording;  // 1 lights a small lamp that only the player sees
++    std::uint32_t unused;
++
++    Picture picture[kSlots];
++};
++
++static_assert(sizeof(Picture) == 128u);
++static_assert(offsetof(Block, texture) == 40u);
++static_assert(offsetof(Block, newest) == 72u);
++static_assert(offsetof(Block, picture) == 96u);
++static_assert(sizeof(Block) == 96u + 128u * kSlots);
++} // namespace kisak::vr::viewer_feed
+diff --git a/src/win32/win_crash_diagnostics.cpp b/src/win32/win_crash_diagnostics.cpp
+index ae79847..391bb29 100644
+--- a/src/win32/win_crash_diagnostics.cpp
++++ b/src/win32/win_crash_diagnostics.cpp
+@@ -2,2 +2,4 @@
+ 
++#include "../vr/vr_log_thread.h"
++
+ #include <DbgHelp.h>
+@@ -1297,2 +1299,5 @@ LONG KisakCrash_ExceptionFilter(
+ 
++    // What led to it is in the last lines of the log.
++    kisak::vr::Log().Drain(400);
++
+     if (InterlockedCompareExchange(&g_reportStarted, 1, 0) == 0)
+@@ -1329,2 +1334,3 @@ void KisakCrash_RecordFatalError(const char* message)
+     InterlockedExchange(&g_recordedExceptionCode, 48);
++    kisak::vr::Log().Drain(400);
+ 
 diff --git a/src/win32/win_input.cpp b/src/win32/win_input.cpp
 index 2dfd707..39c1ec6 100644
 --- a/src/win32/win_input.cpp
@@ -49893,4 +50560,125 @@ index 0000000..6d4db59
 +    TestSteadyAim();
 +    std::printf("improvements: %d checks, %d failures\n", checks, failures);
 +    return failures == 0 ? 0 : 1;
++}
+diff --git a/tests/vr_log_thread_tests.cpp b/tests/vr_log_thread_tests.cpp
+new file mode 100644
+index 0000000..34408a8
+--- /dev/null
++++ b/tests/vr_log_thread_tests.cpp
+@@ -0,0 +1,115 @@
++// The log must never make the engine wait, even for a disk that does not
++// answer, and nothing may be lost or change its place when it does again.
++#include "../src/vr/vr_log_thread.h"
++
++#include <fcntl.h>
++#include <io.h>
++
++#include <algorithm>
++#include <chrono>
++#include <cstdio>
++#include <string>
++#include <thread>
++
++namespace
++{
++int g_checks = 0;
++int g_failures = 0;
++
++void Check(const bool good, const char* what)
++{
++    ++g_checks;
++    if (!good)
++    {
++        ++g_failures;
++        std::printf("FAILED: %s\n", what);
++    }
++}
++
++double Milliseconds(const std::chrono::steady_clock::time_point since)
++{
++    return std::chrono::duration<double, std::milli>(
++        std::chrono::steady_clock::now() - since).count();
++}
++} // namespace
++
++int main()
++{
++    // A pipe nobody reads is a disk that does not answer.
++    int ends[2] = {};
++    Check(_pipe(ends, 4096, _O_BINARY) == 0, "the pipe opens");
++    std::FILE* const file = _fdopen(ends[1], "wb");
++    Check(file != nullptr, "the pipe is a file");
++    if (!file)
++        return 1;
++
++    kisak::vr::LogThread log;
++    Check(log.Drain(0), "nothing handed over: nothing to wait for");
++    log.Put(nullptr, "x", 1u);
++    log.Put(file, "", 0u);
++    Check(log.Drain(0), "nothing useful handed over");
++
++    std::string expected;
++    double worst = 0.0;
++    for (int i = 0; i < 20000; ++i)
++    {
++        const std::string line = "line " + std::to_string(i) + "\n";
++        expected += line;
++        const auto before = std::chrono::steady_clock::now();
++        log.Put(file, line.data(), line.size());
++        worst = std::max(worst, Milliseconds(before));
++    }
++    std::printf("slowest line handed over: %.3f ms\n", worst);
++    Check(worst < 25.0, "a line never waits for the disk");
++
++    const auto before = std::chrono::steady_clock::now();
++    Check(!log.Drain(120), "it says so when the disk does not answer");
++    const double waited = Milliseconds(before);
++    Check(waited > 100.0 && waited < 400.0, "and it does not wait longer");
++
++    // The disk answers again.
++    std::string read;
++    std::thread reader([&] {
++        char block[4096];
++        while (read.size() < expected.size())
++        {
++            const int n = _read(ends[0], block, sizeof(block));
++            if (n <= 0)
++                break;
++            read.append(block, static_cast<std::size_t>(n));
++        }
++    });
++    Check(log.Drain(5000), "everything is written once it answers");
++    reader.join();
++    Check(read == expected, "nothing is lost and nothing changes its place");
++
++    // Too much while it does not answer: some lines are left out, and it says
++    // how many. The memory does not grow.
++    const std::string big(1u << 20, 'a');
++    for (int i = 0; i < 12; ++i)
++        log.Put(file, big.data(), big.size());
++    read.clear();
++    std::thread second([&] {
++        char block[65536];
++        for (;;)
++        {
++            const int n = _read(ends[0], block, sizeof(block));
++            if (n <= 0)
++                break;
++            read.append(block, static_cast<std::size_t>(n));
++            if (read.size() > 5u && read.compare(read.size() - 5u, 5u, "end.\n") == 0)
++                break;
++        }
++    });
++    log.Drain(5000);
++    log.Put(file, "end.\n", 5u);
++    log.Drain(5000);
++    second.join();
++    Check(read.size() < 7u << 20, "the memory does not grow without end");
++    Check(read.find("lines left out: ") != std::string::npos,
++        "it says what is missing");
++
++    std::printf("%d checks, %d failures\n", g_checks, g_failures);
++    std::fflush(stdout);
++    std::_Exit(g_failures == 0 ? 0 : 1);
 +}

@@ -20,7 +20,7 @@ If you like it, thank them first. Problems with HANDS-ON belong here, not in the
 
 ## What it changes
 
-<img src="docs/reload.jpg" width="49%" alt="Left hand pushing a new magazine into a rifle"> <img src="docs/gunship.jpg" width="49%" alt="Both hands on the gunner's desk inside the gunship">
+<img src="docs/reload.jpg" width="49%" alt="Left hand pushing a new magazine into a submachine gun, on the cargo ship"> <img src="docs/gunship.jpg" width="49%" alt="Both hands on the gunner's desk inside the gunship">
 
 **Weapons.** Drop the magazine with A, take a new one from your left hip, push it in, pull the bolt or the slide yourself.
 Shotguns take shells one by one and are pumped by hand. Hold A for an automatic reload whenever you prefer it. Rifle on
@@ -82,12 +82,15 @@ Everything is on by default. To turn something off, add a line to `VR-User-Setti
 
 ## Known limits
 
+- Campaign only: no multiplayer and no LAN.
 - Tested on one PC (RTX 4060 Laptop) with a Quest 3S through Virtual Desktop. Other headsets should work as far as
-  KisakCOD VR does, but nobody has tried them yet. The last round of changes has only been checked with a simulated
-  headset so far.
+  KisakCOD VR does, but nobody has tried them yet.
+- Played in the headset so far: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up and most of One Shot, One Kill.
+  The other missions were opened and tried one by one, not played from beginning to end.
+- Ladders are awkward: climbing takes more effort than it should.
+- In One Shot, One Kill the view can dip under the ground for a moment when you pick up MacMillan.
 - Earlier builds froze before the intro about once in twenty-five starts. It has not happened in the last hundred, but the
   cause was never found: if it does, end `KisakCOD-sp.exe` in Task Manager and start again.
-- The missions were opened and tried one by one, not played from beginning to end.
 - The gunship cabin and the loading rooms are my own representation, not a reproduction of a real aircraft.
 
 ## Build it yourself

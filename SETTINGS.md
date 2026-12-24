@@ -83,3 +83,10 @@ sí o no viene encendido (`1`); con `0` se apaga.*
 | `KISAK_VR_SKIP_HIDDEN` | 1 | Does not draw the rim the headset never shows |
 | `KISAK_VR_DESKTOP_WINDOW` | 1 | A small window on the monitor; it saves the most work |
 | `KISAK_VR_FRAME_ID_FIX`, `KISAK_VR_STEADY_CLOCK`, `KISAK_VR_STEADY_CAMERA_YAW` | 1 | Three fixes for camera jumps |
+
+## Recording and log · Grabar y registro
+
+| Setting | Default | What it does |
+|---|---|---|
+| `KISAK_VR_LOG_THREAD` | 1 | Writes the console log apart, so that a busy disk does not stop the game |
+| `KISAK_VR_VIEWER_FEED` | 0 | Hands the picture of one eye to a recording program. Only for tools that know how to read it |
