@@ -46,6 +46,8 @@ Texts appear in English or Spanish, following the language of the game.
 
 With the factory buttons of KisakCOD VR on Quest Touch controllers, right-handed:
 
+[![Controls sheet: what each button does, the places on your body you reach for, and the reload by hand in four steps. The table below has the details.](docs/controls.jpg)](docs/controls.jpg)
+
 | To | Do this |
 |---|---|
 | Reload | **A** drops the magazine. Take a new one from your left hip with the left grip and push it into the weapon. If the weapon was empty, pull its bolt or slide. Hold **A** instead for an automatic reload |

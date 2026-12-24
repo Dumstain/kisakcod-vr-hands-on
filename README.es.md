@@ -46,6 +46,8 @@ Los textos salen en español o en inglés, según el idioma del juego.
 
 Con los botones de fábrica de KisakCOD VR en los controles Quest Touch, para diestros:
 
+[![Lámina de controles: qué hace cada botón, los lugares de tu cuerpo a los que llevas la mano y la recarga a mano en cuatro pasos. La tabla de abajo da los detalles.](docs/controles.jpg)](docs/controles.jpg)
+
 | Para | Haz esto |
 |---|---|
 | Recargar | **A** suelta el cargador. Toma uno nuevo de tu cadera izquierda con el agarre izquierdo y mételo en el arma. Si estaba vacía, jala el cerrojo o la corredera. Si mejor mantienes **A**, recarga sola |
