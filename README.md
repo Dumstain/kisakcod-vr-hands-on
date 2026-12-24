@@ -86,7 +86,7 @@ Everything is on by default. To turn something off, add a line to `VR-User-Setti
 - Tested on one PC (RTX 4060 Laptop) with a Quest 3S through Virtual Desktop. Other headsets should work as far as
   KisakCOD VR does, but nobody has tried them yet.
 - Played in the headset so far: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up and most of One Shot, One Kill.
-  The other missions were opened and tried one by one, not played from beginning to end.
+  The other missions, the gunship included, have only been opened and tried one by one with a simulated headset.
 - Ladders are awkward: climbing takes more effort than it should.
 - In One Shot, One Kill the view can dip under the ground for a moment when you pick up MacMillan.
 - Earlier builds froze before the intro about once in twenty-five starts. It has not happened in the last hundred, but the
