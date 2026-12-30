@@ -59,6 +59,7 @@ With the factory buttons of KisakCOD VR on Quest Touch controllers, right-handed
 | Throw a grenade | Left grip at your left hip, or at the right hip for flash and smoke. Throw and let go |
 | Wear night vision | Left grip at the top of your head, then bring the hand down. Up to take it off |
 | Aim | Bring the sights to your eye. A second hand on the weapon steadies it |
+| Use the Javelin or the Stinger | Bring the eyepiece, on the box at the left of the tube, to your right eye: the sight opens. Your hand stays to the right of your face. Keep a green square in the middle for about two seconds, until the white cross and **LOCK** stay on, then right trigger |
 | Fire from the gunship | Touch the switches on the desk to change cannon, hold the stick to look around, right trigger to fire |
 
 ## Install
@@ -87,8 +88,9 @@ Everything is on by default. To turn something off, add a line to `VR-User-Setti
 - Campaign only: no multiplayer and no LAN.
 - Tested on one PC (RTX 4060 Laptop) with a Quest 3S through Virtual Desktop. Other headsets should work as far as
   KisakCOD VR does, but nobody has tried them yet.
-- Played in the headset so far: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up and most of One Shot, One Kill.
-  The other missions, the gunship included, have only been opened and tried one by one with a simulated headset.
+- Played in the headset so far: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up, most of One Shot, One Kill and The
+  Bog up to the Javelin. The other missions, the gunship included, have only been opened and tried one by one with a
+  simulated headset. The same goes for the new sight of the Javelin and the Stinger.
 - Ladders are awkward: climbing takes more effort than it should.
 - In One Shot, One Kill the view can dip under the ground for a moment when you pick up MacMillan.
 - Earlier builds froze before the intro about once in twenty-five starts. It has not happened in the last hundred, but the

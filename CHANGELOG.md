@@ -1,5 +1,16 @@
 # Changelog
 
+## beta.19-3
+
+For KisakCOD VR v0.10.0-beta.19.
+
+- Fix: the sight of the Javelin and the Stinger did not open when you brought it to your eye, so the tanks in The Bog and the
+  helicopter in Hunted could hardly be shot down. It opens with one hand or two and stays open while you follow the target.
+- Fix: the green squares over the targets were missing in the headset, and the sight never showed that it had locked: the LOCK,
+  TOP and DIR lights and the box in the middle were always off.
+- A short hint explains the sight the first time you hold a launcher.
+- Tried with a simulated headset. It has not been confirmed in a real one yet.
+
 ## beta.19-2
 
 For KisakCOD VR v0.10.0-beta.19.

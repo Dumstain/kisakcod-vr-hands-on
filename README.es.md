@@ -59,6 +59,7 @@ Con los botones de fábrica de KisakCOD VR en los controles Quest Touch, para di
 | Lanzar una granada | Agarre izquierdo en tu cadera izquierda, o en la derecha para aturdidoras y humo. Lánzala y suelta |
 | Ponerte la visión nocturna | Agarre izquierdo arriba de tu cabeza y baja la mano. Hacia arriba te la quitas |
 | Apuntar | Lleva la mira a tu ojo. Con la otra mano en el arma tiembla menos |
+| Usar el Javelin o el Stinger | Lleva la lente, que está en la caja a la izquierda del tubo, a tu ojo derecho: se abre la mira. Tu mano queda a la derecha de tu cara. Mantén un recuadro verde en el centro unos dos segundos, hasta que se queden la cruz blanca y **LOCK**, y pulsa el gatillo derecho |
 | Disparar desde el avión | Toca los botones de la mesa para cambiar de cañón, toma la palanca para mover la vista y dispara con el gatillo derecho |
 
 ## Instalar
@@ -87,8 +88,9 @@ Todo viene encendido. Para apagar algo, agrega una línea a `VR-User-Settings.ba
 - Solo la campaña: ni multijugador ni LAN.
 - Probado en una sola PC (RTX 4060 Laptop) con un Quest 3S por Virtual Desktop. Otros visores deberían funcionar igual que
   con KisakCOD VR, pero nadie los ha probado todavía.
-- Jugadas con el visor hasta ahora: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up y casi toda One Shot, One
-  Kill. Las demás misiones, incluida la del avión, solo se abrieron y se probaron una por una con un visor simulado.
+- Jugadas con el visor hasta ahora: F.N.G., Crew Expendable, The Coup, Blackout, All Ghillied Up, casi toda One Shot, One
+  Kill y The Bog hasta llegar al Javelin. Las demás misiones, incluida la del avión, solo se abrieron y se probaron una por
+  una con un visor simulado. Lo mismo la nueva mira del Javelin y del Stinger.
 - Las escaleras de mano son incómodas: cuesta más trabajo subirlas del que debería.
 - En One Shot, One Kill la vista se puede meter bajo el suelo un momento al cargar a MacMillan.
 - Las versiones anteriores se congelaban antes de la presentación más o menos una de cada veinticinco veces. En los últimos
